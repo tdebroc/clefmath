@@ -1271,8 +1271,8 @@ const fmtN=(n,k=0)=>{let s=String(Math.abs(n));if(k>0){s=s.padStart(k+1,'0');con
 const Q=(q,n,k,x,extra)=>Object.assign({y:'in',q,a:[fmtN(n,k)],n:n/P10(k),x},extra||{});
 const signQ=(q,s,x)=>({y:'mcq',fixed:1,o:['<','>','='],c:[s],q,x});
 const GEN=[
- {lv:1,ch:1,f:()=>{const a=ri(3,9),b=ri(4,9);return Q(a+' × '+b+' = ?',a*b,0,a+' × '+b+' = '+a*b+'.')}},
- {lv:1,ch:1,f:()=>{const a=ri(11,89);return Q('Combien faut-il ajouter à '+a+' pour obtenir 100 ?',100-a,0,a+' + '+(100-a)+' = 100.')}},
+ {lv:1,ch:1,f:()=>{let a=ri(13,89);if(a%10===0)a++;const b=ri(3,9),d=a-a%10;return Q(a+' × '+b+' = ?',a*b,0,'On décompose : '+d+' × '+b+' + '+(a%10)+' × '+b+' = '+(d*b)+' + '+((a%10)*b)+' = '+fmtN(a*b)+'.')}},
+ {lv:1,ch:1,f:()=>{let a=ri(102,988);if(a%10===0)a+=3;return Q('Combien faut-il ajouter à '+a+' pour obtenir 1 000 ?',1000-a,0,a+' + '+(1000-a)+' = 1 000.')}},
  {lv:1,f:()=>{const n=ri(10000,99999),u=rpick([['dizaines',10,1],['centaines',100,2],['milliers',1000,3]]),r=Math.floor(n/u[1]);return Q('Combien y a-t-il de '+u[0]+' en tout dans '+fmtN(n)+' ?',r,0,'On enlève le'+(u[2]>1?'s '+u[2]+' derniers chiffres':' dernier chiffre')+' : '+fmtN(r)+'.')}},
  {lv:1,f:()=>{const len=ri(5,7),a=ri(P10(len-1)+5000,P10(len)-5000),p=P10(ri(1,len-2))*ri(1,3),b=rnd()<.5?a+p:a-p;return signQ(fmtN(a)+' … '+fmtN(b),a<b?'<':'>','Même nombre de chiffres : on compare rang par rang, de gauche à droite.')}},
  {lv:2,f:()=>{const I=ri(0,99),d=ri(2,9),A=I+','+d,t=ri(0,2);let B,s;if(t===0){B=I+','+(d-1)+ri(10,99);s='>'}else if(t===1){B=I+','+d+ri(1,9);s='<'}else{B=I+','+d+'0';s='='}
@@ -1280,7 +1280,7 @@ const GEN=[
  {lv:2,ch:1,f:()=>{const k=ri(0,2),n=ri(11,9999),p=ri(1,3),mul=rnd()<.5;let rn=n,rk=mul?k-p:k+p;if(rk<0){rn=n*P10(-rk);rk=0}
   return Q(fmtN(n,k)+(mul?' × ':' : ')+fmtN(P10(p)),rn,rk,'La virgule se décale de '+p+' rang'+(p>1?'s':'')+' vers la '+(mul?'droite':'gauche')+'.')}},
  {lv:2,f:()=>{let n=ri(1000,999999);const tg=rpick([['à l\'unité',0],['au dixième',1],['au centième',2]]),f=P10(3-tg[1]);if(n%f===0)n++;return Q('Arrondis '+fmtN(n,3)+' '+tg[0]+'.',Math.floor((n+f/2)/f),tg[1],'On regarde le chiffre juste après : 5 ou plus, on arrondit par excès.')}},
- {lv:2,ch:1,f:()=>{const a=ri(11,99),b=ri(11,99);return Q(fmtN(a,1)+' + '+fmtN(b,1)+' = ?',a+b,1,'On additionne les dixièmes, puis les unités.')}},
+ {lv:2,ch:1,f:()=>{const a=ri(111,999),b=ri(111,999);return Q(fmtN(a,2)+' + '+fmtN(b,1)+' = ?',a+b*10,2,'On additionne les dixièmes, puis les unités.')}},
  {lv:3,ch:1,f:()=>{const b=ri(2,9),a=ri(1,b-1),m=ri(2,9),h={h:'Écris seulement le nombre manquant.'};return rnd()<.5?Q('Complète : '+a+'/'+b+' = ?/'+(b*m),a*m,0,'On multiplie en haut et en bas par '+m+'.',h):Q('Complète : '+(a*m)+'/'+(b*m)+' = '+a+'/?',b,0,'On divise en haut et en bas par '+m+'.',h)}},
  {lv:3,f:()=>{const d=ri(3,9),e=ri(1,9),r=ri(1,d-1),n=e*d+r,u=[...new Set([e+' + '+r+'/'+d,(e+1)+' + '+r+'/'+d,e+' + '+(d-r)+'/'+d,r+' + '+e+'/'+d,(e+2)+' + '+r+'/'+d])].slice(0,4);return{y:'mcq',q:n+'/'+d+' = ?',c:u,x:(e*d)+' = '+e+' × '+d+', il reste '+r+'/'+d+'.'}}},
  {lv:3,f:()=>{const A=ri(2,40),i=ri(1,9);if(rnd()<.5)return Q('Quelle est l\'abscisse du point A ?',A*10+i,1,'L\'unité est partagée en 10 : chaque graduation vaut 0,1.',{v:()=>nline({a:String(A),b:String(A+1),n:10,pts:[['A',i]]})});
@@ -1302,6 +1302,20 @@ const GEN=[
   const b=rpick([2,4,5,20,25]),x=ri(3,99);return Q('Complète : … : '+b+' = '+fmtN(x*100/b,2),x,0,fmtN(x*100/b,2)+' × '+b+' = '+x+'.')}},
  {lv:6,f:()=>{const p=ri(5,80)*5,n=ri(3,8),m=ri(2,12)+(0),it=rpick(['cahiers','croissants','stylos','tickets de bus']),mm=m===n?m+3:m;return Q(n+' '+it+' coûtent '+fmtN(n*p,2)+' €. Combien coûtent '+mm+' '+it+', en euros ?',mm*p,2,'Prix d\'un seul : '+fmtN(n*p,2)+' : '+n+' = '+fmtN(p,2)+' €, puis × '+mm+'.')}}
 ];
+GEN.push(
+ {lv:3,ch:1,f:()=>{const b=rpick([3,4,5,6,8,10]),a=ri(1,b-1),k=ri(3,25);return Q('Combien font '+a+'/'+b+' de '+(b*k)+' ?',a*k,0,(b*k)+' : '+b+' = '+k+', puis '+k+' × '+a+' = '+(a*k)+'.')}},
+ {lv:4,ch:1,f:()=>{const t=ri(0,3);if(t===0){const n=4*ri(3,30);return Q('Calcul mental : 25 × '+n,25*n,0,'25 × 4 = 100, donc 25 × '+n+' = '+(n/4)+' × 100 = '+fmtN(25*n)+'.')}
+  const n=ri(12,89);if(t===1)return Q('Calcul mental : 99 × '+n,99*n,0,'100 × '+n+' − '+n+' = '+fmtN(100*n)+' − '+n+' = '+fmtN(99*n)+'.');
+  if(t===2)return Q('Calcul mental : 101 × '+n,101*n,0,'100 × '+n+' + '+n+' = '+fmtN(101*n)+'.');
+  const m=2*ri(7,49);return Q('Calcul mental : 50 × '+m,50*m,0,'50 = 100 : 2, donc '+m+' : 2 × 100 = '+fmtN(50*m)+'.')}},
+ {lv:4,f:()=>{let a=ri(190,980),b=ri(19,98);if(a%100<10)a+=23;if(b%10===0)b++;const ra=Math.round(a/100)*100,rb=Math.round(b/10)*10,e=ra*rb;
+  return{y:'mcq',q:'Quel est l\'ordre de grandeur de '+a+' × '+b+' ?',c:[fmtN(e),fmtN(e*10),fmtN(e/10),fmtN(e*100)],x:a+' ≈ '+ra+' et '+b+' ≈ '+rb+', donc environ '+ra+' × '+rb+' = '+fmtN(e)+'.'}}},
+ {lv:5,f:()=>{const q=ri(2,40),d=ri(2,9);return Q('Calcule : '+fmtN(q*d,1)+' : '+fmtN(d,1),q,0,'On multiplie les deux nombres par 10 : '+(q*d)+' : '+d+' = '+q+'.')}},
+ {lv:5,f:()=>{const s=4*ri(5,40),a=ri(11,s-11),m=rpick([['0,25',4],['0,5',2]]);return Q('Calcule : ('+a+' + '+(s-a)+') × '+m[0],s/m[1],0,'D\'abord la parenthèse : '+s+'. Puis × '+m[0]+', c\'est diviser par '+m[1]+' : '+(s/m[1])+'.')}},
+ {lv:6,f:()=>{const d=rpick([4,8,20,25,40]);let a=ri(1,d*2);if(a%d===0)a++;return Q('Écris '+a+'/'+d+' sous forme décimale.',a*(1000/d),3,a+'/'+d+' = '+fmtN(a*(1000/d))+'/1000 = '+fmtN(a*(1000/d),3)+'.')}},
+ {lv:6,f:()=>{const p=ri(105,295),n=ri(3,8),r=ri(10,99),T=n*p+r;return Q('Un rouleau de ruban mesure '+fmtN(T,2)+' m. On coupe '+n+' morceaux de '+fmtN(p,2)+' m. Quelle longueur reste-t-il, en m ?',r,2,n+' × '+fmtN(p,2)+' = '+fmtN(n*p,2)+' m, puis '+fmtN(T,2)+' − '+fmtN(n*p,2)+' = '+fmtN(r,2)+' m.')}},
+ {lv:6,f:()=>{const b=ri(6,25),q=ri(15,120),r=ri(1,b-1);return Q('Division euclidienne : diviseur '+b+', quotient '+q+', reste '+r+'. Quel est le dividende ?',b*q+r,0,b+' × '+q+' + '+r+' = '+fmtN(b*q+r)+'.')}}
+);
 function genSet(d,n){const out=[];let last=null,g0=0;while(out.length<n&&g0++<300){const own=GEN.filter(g=>g.lv===d),all=GEN.filter(g=>g.lv<=d),g=(own.length&&rnd()<.55)?rpick(own):rpick(all);if(g===last)continue;const q=g.f();if(!q)continue;last=g;out.push(q)}return out}
 
 /* ---------- accueil : ceinture et jeux ---------- */
@@ -1456,7 +1470,7 @@ function drawLesson(){
 function quiz(i){
  closeSheet();let qs,title,col;
  if(isBoss(i)){const p=bossP(i);qs=shuffle(inP(p).flatMap(l=>shuffle(l.quiz.map((q,j)=>qid(l,j))).slice(0,3)));title='Bilan · '+P[p].k;col=P[p].boss.d}
- else if(i==='daily'){rnd=seeded(+day().replace(/-/g,''));qs=genSet(Math.max(1,Math.min(6,beltIdx(S.xp))),5);rnd=Math.random;title='Défi du jour';col='#e0661c'}
+ else if(i==='daily'){rnd=seeded(+day().replace(/-/g,''));qs=genSet(Math.max(3,Math.min(6,beltIdx(S.xp)+2)),5);rnd=Math.random;title='Défi du jour';col='#e0661c'}
  else if(/^d\d$/.test(String(i))){const k=+String(i).slice(1);qs=genSet(k,8);title='Dojo · ceinture '+BELTS[k].n.toLowerCase();col='#3846b0'}
  else if(i==='review'){qs=shuffle(S.wrong.filter(getQ)).slice(0,10);title='Révision';col='#e0661c'}
  else{const l=L[+i];qs=l.quiz.map((q,j)=>qid(l,j));title='Atelier · '+l.t;col=l.d}
