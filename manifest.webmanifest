@@ -1,0 +1,16 @@
+{
+  "name": "ClefMath · Aider son enfant en maths",
+  "short_name": "ClefMath",
+  "description": "Le parcours des parents pour revoir les maths de l'école et aider leur enfant.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#4a5bd4",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

@@ -14,6 +14,15 @@ Chaque niveau suit le même rythme :
 
 Un bilan de 15 questions valide chaque période. Les erreurs reviennent dans une liste de révision.
 
+## Installer l'appli sur son téléphone
+
+Ouvrir le site, puis :
+
+- **iPhone (Safari)** : bouton Partager, puis « Sur l'écran d'accueil ».
+- **Android (Chrome)** : menu ⋮, puis « Installer l'application ».
+
+L'appli s'ouvre alors en plein écran, fonctionne hors ligne et se met à jour toute seule dès qu'il y a du réseau.
+
 ## Ceintures et jeux
 
 - **Ceintures comme au judo** : blanche, jaune, orange, verte, bleue, marron, noire, puis des dans. Chaque ceinture a son nom (« Apprenti compteur », « Dompteur de fractions »…), et l'accueil montre le pourcentage et les points restants avant la suivante.

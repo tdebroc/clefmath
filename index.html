@@ -2,7 +2,15 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4a5bd4">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ClefMath">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>ClefMath · Numération 1ère année</title>
 <meta name="description" content="ClefMath : un parcours ludique pour revoir la numération de l'école primaire et aider son enfant en maths. Cours en fiches, ateliers à réussir à 80 %, points et séries de jours.">
 <meta name="claude:search" content="ClefMath, parcours pour parents qui veulent aider leur enfant en maths. Numération de 1ère année en deux périodes : structure des nombres (histoire du nombre, entiers, fractions, fractions décimales, écriture décimale) puis ordre et repérage (comparer, droite graduée, ordonner, encadrer, intercaler, arrondir, comparer et placer des fractions). Chaque niveau : un cours en fiches puis un atelier à réussir à 80 % pour débloquer la suite, avec points, étoiles, sons et animations.">
@@ -1715,6 +1723,8 @@ try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){
 const H=window.claude?.hot,start=d=>{if(d&&d.S&&!localOk)S=Object.assign(fresh(),d.S);if(location.hash==='#admin'){S.admin=true;save()}drawTop();home()};
 H?.snapshot?.(()=>({S}));
 H?.ready?H.ready(start):start(H?.data??{});
+// appli installable : hors ligne + dernière version dès que le réseau est là
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
