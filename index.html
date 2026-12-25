@@ -320,6 +320,8 @@ button.chip{border:0;cursor:pointer;font:inherit}
 .fr b{padding:0 3px;font-weight:inherit}
 p.qlead{margin:0 0 6px;font-weight:700;font-size:15px;color:var(--soft)}
 p.q.big{font-size:28px;text-align:center}
+.admin .adq{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.admin .adq small{font-weight:700;color:var(--soft);width:100%}
 table.num{border-collapse:collapse;font-weight:800;background:#fff}
 table.num th{background:var(--blue);color:#fff;font-size:13px;padding:6px 8px;font-weight:800;border:2px solid #fff}
 table.num th.k{background:var(--orange)}
@@ -1170,7 +1172,7 @@ L.forEach(l=>{if(l.p==null)l.p=0});L2.forEach(l=>{l.p=1;L.push(l)});L3.forEach(l
 
 /* ---------- état (sauvegardé dans ce navigateur) ---------- */
 const KEY='numeration-jeu-v1';
-const fresh=()=>({xp:0,lv:{},wrong:[],streak:0,last:'',today:'',todayXp:0,goal:50,sound:true,skills:{},unlock:null,badges:{},keys:0,cards:[],dojo:{},daily:'',dailyN:0,chrono:0,fixed:0,maxCombo:0,beltUp:null});
+const fresh=()=>({xp:0,lv:{},wrong:[],streak:0,last:'',today:'',todayXp:0,goal:50,sound:true,skills:{},unlock:null,badges:{},keys:0,cards:[],dojo:{},daily:'',dailyN:0,chrono:0,bx:{},fixed:0,maxCombo:0,beltUp:null});
 let S=fresh(),localOk=false;
 try{const r=localStorage.getItem(KEY);localOk=true;if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -1326,6 +1328,11 @@ GEN.push(
  {lv:6,f:()=>{const p=ri(105,295),n=ri(3,8),r=ri(10,99),T=n*p+r;return Q('Un rouleau de ruban mesure '+fmtN(T,2)+' m. On coupe '+n+' morceaux de '+fmtN(p,2)+' m. Quelle longueur reste-t-il, en m ?',r,2,n+' × '+fmtN(p,2)+' = '+fmtN(n*p,2)+' m, puis '+fmtN(T,2)+' − '+fmtN(n*p,2)+' = '+fmtN(r,2)+' m.')}},
  {lv:6,f:()=>{const b=ri(6,25),q=ri(15,120),r=ri(1,b-1);return Q('Division euclidienne : diviseur '+b+', quotient '+q+', reste '+r+'. Quel est le dividende ?',b*q+r,0,b+' × '+q+' + '+r+' = '+fmtN(b*q+r)+'.')}}
 );
+// exercices générés par thème de période (indices dans GEN) ; niveau minimal pour le bilan expert
+const PG=[[2,9,10,17,21,26],[3,4,6,8,9,10,11,17,18],[0,1,5,7,12,13,14,15,16,19,20,22,23,24,25,27,28]],PGMIN=[3,3,4];
+const BX={2:{n:'Corsé',d:'Plus exigeant que le bilan',q:'7 questions du cours + 8 exercices tirés au hasard',bonus:30},3:{n:'Expert',d:'Les exercices les plus difficiles de la période, nouveaux à chaque essai',q:'12 exercices',bonus:60}};
+const isBx=i=>/^b\dx[23]$/.test(String(i));
+function genP(p,minLv,n){const pool=PG[p].map(k=>GEN[k]).filter(g=>g&&g.lv>=minLv),out=[];let last=null,t=0;while(out.length<n&&t++<300){const g=rpick(pool);if(g===last&&pool.length>1)continue;const q=g.f();if(!q)continue;last=g;out.push(q)}return out}
 function genSet(d,n){const out=[];let last=null,g0=0;while(out.length<n&&g0++<300){const own=GEN.filter(g=>g.lv===d),all=GEN.filter(g=>g.lv<=d),g=(own.length&&rnd()<.55)?rpick(own):rpick(all);if(g===last)continue;const q=g.f();if(!q)continue;last=g;out.push(q)}return out}
 
 /* ---------- accueil : ceinture et jeux ---------- */
@@ -1431,7 +1438,7 @@ function home(){
   return '<section class="unit'+(open?'':' off')+'" style="animation-delay:'+(p*.1)+'s"><div style="flex:1"><small>1ère année · '+pp.k+'</small><h2>'+esc(pp.t)+'</h2><div class="pbar"><i data-w="'+(done/tot)+'" style="width:0"></i></div></div><div class="big">'+done+'<small>/'+tot+'</small></div></section><div class="track">'+rows+boss+'</div>'}).join('');
  const wr=S.wrong.filter(getQ).length;
  $('#app').innerHTML='<main>'+
- (S.admin?'<div class="admin"><b>Mode test actif</b><span>Tout est déverrouillé. Un bouton « Bonne réponse » remplit chaque exercice.</span><button class="btn sm ghost" data-a="admin">Désactiver</button></div>':'')+
+ (S.admin?'<div class="admin"><b>Mode test actif</b><span>Tout est déverrouillé. Un bouton « Bonne réponse » remplit chaque exercice.</span><button class="btn sm ghost" data-a="admin">Désactiver</button><div class="adq"><small>Tester le plus dur :</small>'+P.map((pp,k)=>'<button class="btn sm" data-a="quiz" data-i="b'+k+'x3">Expert P'+(k+1)+'</button>').join('')+'<button class="btn sm" data-a="quiz" data-i="d6">Dojo noir</button><button class="btn sm" data-a="chrono">Chrono</button><button class="btn sm ghost" data-a="quiz" data-i="daily">Défi du jour</button></div></div>':'')+
  '<div class="hello"><div class="mascot-bob">'+mascot(anyDone?'wow':'')+'</div><div class="bubble">'+esc(hello(cur))+'</div></div>'+gamiHtml()+
  (wr?'<button class="revise" data-a="review">'+I.redo+'<div>Réviser mes erreurs<span>'+wr+' question'+(wr>1?'s':'')+' à retravailler · +5 points par bonne réponse</span></div></button>':'')+
  secs+
@@ -1453,7 +1460,9 @@ function sheet(i){
  else if(boss){h+='<div class="row">'+I.pencil+'<div><b>Le bilan</b><span>15 questions tirées des ateliers de la période. 80 % pour la valider.'+(o.best?' Meilleur score : '+Math.round(o.best*100)+' %':'')+'</span></div></div>'+
   '<div class="row" style="align-items:flex-start">'+I.list+'<div><b>Conseils avant de commencer</b><span>Lisez bien chaque question. '+P[p].tip+'</span></div></div>'+
   '<div class="skills"><b style="font-weight:700">Je sais…</b> <span style="font-size:14px;color:var(--soft)">(cochez ce que vous maîtrisez)</span>'+P[p].skills.map(([g,list],gi)=>'<h3>'+esc(g)+'</h3>'+list.map((s,si)=>{const id=P[p].sk+gi+'-'+si;return '<label for="'+id+'"><input type="checkbox" id="'+id+'" data-a="skill" data-k="'+id+'"'+(S.skills[id]?' checked':'')+'>'+esc(s)+'</label>'}).join('')).join('')+'</div>'+
-  '<button class="btn wide gold" data-a="quiz" data-i="'+i+'">Lancer le bilan</button>'}
+  '<button class="btn wide gold" data-a="quiz" data-i="'+i+'">Lancer le bilan</button>'+
+  '<h3 style="font-size:16px;font-weight:700;margin:18px 0 8px">Envie de plus dur ? Choisissez le niveau</h3>'+
+  [2,3].map(k=>{const id='b'+p+'x'+k,b=S.bx[id]||0;return '<div class="row">'+beltSvg(BELTS[k===2?4:6])+'<div><b>Niveau '+k+' · '+BX[k].n+'</b><span>'+BX[k].q+'. '+BX[k].d+'. +'+BX[k].bonus+' points et une clé la première fois'+(b?' · Meilleur : '+Math.round(b*100)+' %':'')+'</span></div><button class="btn sm'+(b>=PASS?' ghost':'')+'" data-a="quiz" data-i="'+id+'">'+(b>=PASS?'Rejouer':'Go')+'</button></div>'}).join('')}
  else{h+='<div class="row">'+I.book+'<div><b>Cours'+(o.cours?' ✓':'')+'</b><span>'+l.lesson.length+' fiches · +5 points par bonne réponse, +15 à la fin</span></div><button class="btn sm'+(o.cours?' ghost':'')+'" data-a="lesson" data-i="'+i+'">'+(o.cours?'Revoir':'Commencer')+'</button></div>'+
   '<div class="row">'+I.pencil+'<div><b>Atelier</b><span>'+l.quiz.length+' exercices · 80 % pour réussir'+(o.best?' · Meilleur : '+Math.round(o.best*100)+' %':'')+'</span></div><button class="btn sm ok" data-a="quiz" data-i="'+i+'"'+(o.cours||S.admin?'':' disabled')+'>'+(o.best?'Refaire':'Go')+'</button></div>'+
   (o.cours||S.admin?'':'<p style="margin:0;font-size:15px">Faites d\'abord le cours : l\'atelier se débloque juste après.</p>')}
@@ -1480,6 +1489,7 @@ function drawLesson(){
 function quiz(i){
  closeSheet();let qs,title,col;
  if(isBoss(i)){const p=bossP(i);qs=shuffle(inP(p).flatMap(l=>shuffle(l.quiz.map((q,j)=>qid(l,j))).slice(0,3)));title='Bilan · '+P[p].k;col=P[p].boss.d}
+ else if(isBx(i)){const p=+String(i)[1],k=+String(i)[3];qs=k===2?shuffle([...shuffle(inP(p).flatMap(l=>l.quiz.map((q,j)=>qid(l,j)))).slice(0,7),...genP(p,1,8)]):genP(p,PGMIN[p],12);title='Bilan '+BX[k].n.toLowerCase()+' · '+P[p].k;col=k===3?'#25262b':'#d9480f'}
  else if(i==='daily'){rnd=seeded(+day().replace(/-/g,''));qs=genSet(Math.max(3,Math.min(6,beltIdx(S.xp)+2)),5);rnd=Math.random;title='Défi du jour';col='#e0661c'}
  else if(/^d\d$/.test(String(i))){const k=+String(i).slice(1);qs=genSet(k,8);title='Dojo · ceinture '+BELTS[k].n.toLowerCase();col='#3846b0'}
  else if(i==='review'){qs=shuffle(S.wrong.filter(getQ)).slice(0,10);title='Révision';col='#e0661c'}
@@ -1575,11 +1585,12 @@ function finish(){
   if(pass&&before<PASS){first=true;bonus+=20;if(boss){const n=L.findIndex(l=>l.p===bossP(i)+1);S.unlock=n>=0?n:null}else{const k=+i,n=k+1;S.unlock=(L[n]&&L[n].p===L[k].p)?n:(bossOpen(L[k].p)?'b'+L[k].p:null)}}
   if(sc===1&&before<1){bonus+=10;keys++}}
  if(dojo){S.dojo[i]=Math.max(before,sc);if(pass&&before<PASS){first=true;bonus+=40;keys++}}
+ if(isBx(i)){const b0=S.bx[i]||0;before=b0;S.bx[i]=Math.max(b0,sc);if(pass&&b0<PASS){first=true;bonus+=BX[+String(i)[3]].bonus;keys++}}
  if(daily&&S.daily!==day()){S.daily=day();S.dailyN=(S.dailyN||0)+1;bonus+=20;first=true;if(sc===1)keys++}
  if(pass&&(id||dojo)&&new Date().getHours()>=22)S.night=true;
  S.keys=(S.keys||0)+keys;save();
  if(bonus)addXp(bonus);R.gain+=bonus;R.keys=keys;
- result({quiz:true,sc,pass,id,first,kind:boss?'boss':lvl?'level':dojo?'dojo':daily?'daily':'review'});
+ result({quiz:true,sc,pass,id,first,kind:boss?'boss':lvl?'level':dojo?'dojo':daily?'daily':isBx(i)?'bossx':'review'});
 }
 
 /* ---------- écrans de fin ---------- */
@@ -1591,11 +1602,11 @@ function result(o){
   '<div class="acts"><button class="btn ok wide" data-a="quiz" data-i="'+R.i+'">Commencer l\'atelier</button><button class="btn ghost wide" data-a="home">Retour au parcours</button></div>';
   sfx('win');confetti(50);
  }else{
-  const st=stars(o.sc),review=o.kind==='review',daily=o.kind==='daily',dojo=o.kind==='dojo',ok=o.pass||review||daily;
+  const st=stars(o.sc),review=o.kind==='review',daily=o.kind==='daily',dojo=o.kind==='dojo',bx=o.kind==='bossx',ok=o.pass||review||daily;
   h+='<div class="hero">'+mascot(ok?'wow':'sad')+'</div>'+
-  '<h1>'+(review?'Révision terminée !':daily?(o.pass?'Défi du jour réussi !':'Défi du jour terminé'):o.pass?(o.kind==='boss'?P[bossP(R.i)].k+' validée !':dojo?'Défi réussi, oss !':'Atelier réussi !'):'Presque !')+'</h1>'+
+  '<h1>'+(review?'Révision terminée !':daily?(o.pass?'Défi du jour réussi !':'Défi du jour terminé'):o.pass?(o.kind==='boss'?P[bossP(R.i)].k+' validée !':bx?'Bilan '+BX[+String(R.i)[3]].n.toLowerCase()+' réussi !':dojo?'Défi réussi, oss !':'Atelier réussi !'):'Presque !')+'</h1>'+
   (!review&&!daily?'<div class="rstars">'+[1,2,3].map(k=>I.star(st>=k).replace('<svg','<svg style="animation-delay:'+(.3+k*.35)+'s"')).join('')+'</div>':'')+
-  '<p>'+(review?'Les questions réussies sortent de votre liste de révision.':daily?(o.first?'+20 points de bonus. ':'Déjà relevé aujourd\'hui : pas de bonus cette fois. ')+'Un nouveau défi vous attend demain.':dojo?(o.pass?(o.first?'+40 points de bonus. Le dojo vous salue !':'Toujours aussi solide !'):'Il faut 80 %. Les exercices changent à chaque essai : retentez !'):o.pass?(o.first?(isBoss(R.i)?(P[bossP(R.i)+1]?'Bravo, la '+P[bossP(R.i)].k.toLowerCase()+' est validée. La suite est ouverte : '+P[bossP(R.i)+1].k.toLowerCase()+', « '+P[bossP(R.i)+1].t.toLowerCase()+' ».':'Bravo, vous avez validé tout le parcours disponible. D\'autres périodes arriveront bientôt.'):'Le niveau suivant est débloqué. On continue !'):'Encore mieux maîtrisé !'):'Il faut 80 % pour passer. Relisez le cours si besoin, puis retentez : les questions ratées sont expliquées ci-dessous.')+'</p>'+
+  '<p>'+(review?'Les questions réussies sortent de votre liste de révision.':daily?(o.first?'+20 points de bonus. ':'Déjà relevé aujourd\'hui : pas de bonus cette fois. ')+'Un nouveau défi vous attend demain.':bx?(o.pass?(o.first?'+'+BX[+String(R.i)[3]].bonus+' points de bonus. Chapeau, c\'était du solide !':'Toujours au niveau, bravo !'):'Il faut 80 %. Les exercices générés changent à chaque essai : retentez !'):dojo?(o.pass?(o.first?'+40 points de bonus. Le dojo vous salue !':'Toujours aussi solide !'):'Il faut 80 %. Les exercices changent à chaque essai : retentez !'):o.pass?(o.first?(isBoss(R.i)?(P[bossP(R.i)+1]?'Bravo, la '+P[bossP(R.i)].k.toLowerCase()+' est validée. La suite est ouverte : '+P[bossP(R.i)+1].k.toLowerCase()+', « '+P[bossP(R.i)+1].t.toLowerCase()+' ».':'Bravo, vous avez validé tout le parcours disponible. D\'autres périodes arriveront bientôt.'):'Le niveau suivant est débloqué. On continue !'):'Encore mieux maîtrisé !'):'Il faut 80 % pour passer. Relisez le cours si besoin, puis retentez : les questions ratées sont expliquées ci-dessous.')+'</p>'+
   (R.keys?'<p class="gotkey">'+I.key+'+'+R.keys+' clé'+(R.keys>1?'s':'')+' pour le coffre aux curiosités</p>':'')+'<div class="tiles"><div class="tile" style="--c:#ffb703"><small>Points gagnés</small><b id="rxp">0</b></div><div class="tile" style="--c:'+(ok?'#2bb673':'#ef4f4f')+'"><small>Score</small><b><span id="rsc">0</span> %</b></div><div class="tile" style="--c:#ff8a3d"><small>Meilleure série</small><b>'+R.best+'</b></div></div>'+
   (R.miss.length?'<div class="miss"><h3>À retravailler</h3>'+R.miss.map(q=>'<div>'+fq(q.q)+'<br><b>'+fq(answerText(q))+'</b> · '+fq(q.x)+'</div>').join('')+'</div>':'')+
   '<div class="acts">'+(ok?'<button class="btn ok wide" data-a="home">Continuer</button>':'<button class="btn ok wide" data-a="quiz" data-i="'+R.i+'">Réessayer</button>'+(o.kind==='level'?'<button class="btn ghost wide" data-a="lesson" data-i="'+R.i+'">Revoir le cours</button>':'')+'<button class="btn ghost wide" data-a="home">Retour au parcours</button>')+'</div>';

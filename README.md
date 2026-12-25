@@ -19,6 +19,7 @@ Un bilan de 15 questions valide chaque période. Les erreurs reviennent dans une
 - **Ceintures comme au judo** : blanche, jaune, orange, verte, bleue, marron, noire, puis des dans. Chaque ceinture a son nom (« Apprenti compteur », « Dompteur de fractions »…), et l'accueil montre le pourcentage et les points restants avant la suivante.
 - **Dojo** : un défi plus difficile par ceinture, avec des exercices tirés au hasard à chaque essai.
 - **Chrono** (ceinture noire) : un maximum de bonnes réponses en 60 secondes, avec un record à battre.
+- **Bilans à 3 niveaux** : normal (pour valider la période), corsé et expert (exercices générés plus difficiles).
 - **Défi du jour** : 5 questions, les mêmes pour tout le monde ce jour-là.
 - **Coffre aux curiosités** : les clés gagnées ouvrent des cartes sur l'histoire des nombres.
 - **Trophées** : 17 trophées à collectionner (régularité, sans-faute, persévérance…).
