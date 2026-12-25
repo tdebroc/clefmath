@@ -334,6 +334,9 @@ table.num td.v{border-left:4px solid var(--bad)}
 .foot .msg b{display:block;font-size:19px;font-weight:700}
 .foot .msg p{margin:2px 0 0;font-size:15.5px}
 .foot .btn{flex:1 1 180px}
+body.kb .foot{padding:8px 12px;transition:none}
+body.kb .foot .btn{padding-top:11px;padding-bottom:11px}
+body.kb .play{padding-bottom:110px}
 .foot.right,.foot.wrong{animation:footup .35s cubic-bezier(.2,.9,.3,1.2)}
 .foot.right .msg,.foot.wrong .msg{background:var(--okT);border-left:5px solid var(--ok);border-radius:12px;padding:10px 12px}
 .foot.wrong .msg{background:var(--badT);border-left-color:var(--bad)}
@@ -1365,7 +1368,7 @@ const stopT=()=>{if(R&&R.tm){clearInterval(R.tm);R.tm=null}};
 function chrono(){
  closeSheet();$('#foot')?.remove();R={mode:'chrono',end:Date.now()+60000,good:0,bad:0,cur:null,lastSec:61};
  $('#app').innerHTML='<div class="play chrono" id="chr"><div class="bar"><button class="x" data-a="quit" aria-label="Quitter">'+I.close+'</button><div class="pbar"><i id="tbar" style="width:100%"></i></div><span class="ctime" id="ctime">60</span></div>'+
- '<div class="cscore"><span>Bonnes réponses</span><b id="cgood">0</b></div><article class="card"><span class="tag">Chrono · record '+(S.chrono||0)+'</span><div id="cq"></div><form id="cform" autocomplete="off"><input class="inp" id="cans" inputmode="decimal" placeholder="Votre réponse" aria-label="Votre réponse"><button class="btn wide" style="margin-top:12px">Valider</button></form><p class="hint" id="cfb"></p></article></div>';
+ '<div class="cscore"><span>Bonnes réponses</span><b id="cgood">0</b></div><article class="card"><span class="tag">Chrono · record '+(S.chrono||0)+'</span><div id="cq"></div><form id="cform" autocomplete="off"><input class="inp" id="cans" inputmode="decimal" enterkeyhint="go" autocorrect="off" placeholder="Votre réponse" aria-label="Votre réponse"><button class="btn wide" style="margin-top:12px">Valider</button></form><p class="hint" id="cfb"></p></article></div>';
  nextC();R.tm=setInterval(tickC,200);sfx('page');
 }
 function nextC(){R.cur=rpick(GEN.filter(g=>g.ch)).f();$('#cq').innerHTML='<p class="q">'+fq(R.cur.q)+'</p>';const i=$('#cans');i.value='';i.focus()}
@@ -1492,7 +1495,7 @@ function qhtml(q){
  else if(q.y==='tf'){R.order=['Vrai','Faux'];h+='<div class="choices two">'+R.order.map((c,j)=>'<button class="ch" data-a="pick" data-v="'+j+'" style="justify-content:center"><kbd>'+(j+1)+'</kbd>'+c+'</button>').join('')+'</div>'}
  else if(q.y==='in'||q.y==='dict'){
   if(q.y==='dict')h+='<div class="speak">'+(canSpeak?'<button class="btn" data-a="say" data-t="'+esc(q.say)+'" aria-label="Écouter le nombre">'+sp()+'Écouter</button>':'')+'<button class="btn ghost sm" data-a="reveal" data-w="'+esc(q.w||q.say)+'">'+(canSpeak?'Je ne peux pas écouter':'Afficher le nombre en lettres')+'</button></div><p class="hint" id="wtxt"></p>';
-  h+='<input class="inp" id="ans" autocomplete="off" inputmode="text" placeholder="Votre réponse" aria-label="Votre réponse"><p class="hint">'+(q.h||'Les espaces ne comptent pas. Utilisez la virgule pour les décimaux.')+'</p>'}
+  h+='<input class="inp" id="ans" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" inputmode="'+(q.n!=null?'decimal':'text')+'" placeholder="Votre réponse" aria-label="Votre réponse"><p class="hint">'+(q.h||'Les espaces ne comptent pas. Utilisez la virgule pour les décimaux.')+'</p>'}
  else if(q.y==='order'){R.seq=[];let mix=q.items.map((t,j)=>j);do{mix=shuffle(mix)}while(mix.length>1&&mix.every((j,k)=>j===k));
   h+='<div class="ord" id="ord"><span class="ph">Touchez les nombres dans l\'ordre</span></div><div class="bank">'+mix.map(j=>'<button class="tok" data-a="ord" data-j="'+j+'">'+fq(q.items[j])+'</button>').join('')+'</div>'}
  else if(q.y==='sort'){R.sorted={};h+='<div class="sort">'+q.items.map((it,j)=>'<div class="it" data-j="'+j+'" style="animation-delay:'+(j*.05)+'s"><b>'+fx('['+it[0]+']')+'</b><div class="opts">'+q.cats.map((c,k)=>'<button data-a="sort" data-j="'+j+'" data-k="'+k+'" aria-label="'+esc(it[0])+' '+esc(c)+'">'+esc(c)+'</button>').join('')+'</div></div>').join('')+'</div>'}
@@ -1502,7 +1505,7 @@ function qhtml(q){
 }
 function bar(p,extra){return '<div class="bar"><button class="x" data-a="quit" aria-label="Quitter">'+I.close+'</button><div class="pbar"><i style="width:'+(p*100)+'%"></i></div><span class="combo'+(extra?' pop':'')+'">'+extra+'</span></div>'}
 function foot(label,ready,state,title,msg){
- let f=$('#foot');if(!f){f=document.createElement('div');f.id='foot';document.body.append(f)}
+ let f=$('#foot');if(!f){f=document.createElement('div');f.id='foot';document.body.append(f)}setTimeout(kb,0);
  f.className='foot'+(state?' '+state:'');
  f.innerHTML='<div class="in">'+(state?'<div class="msg">'+mascot(state==='right'?'wow':'sad')+'<div><b>'+title+'</b>'+(msg?'<p>'+msg+'</p>':'')+'</div></div>':'<div class="msg"></div>')+
  (S.admin&&!state&&R&&R.cur?'<button class="btn ghost" data-a="fill">Bonne réponse</button>':'')+'<button class="btn '+(state==='wrong'?'bad':'ok')+'" id="go" data-a="go"'+(ready?'':' disabled')+'>'+label+'</button></div>';
@@ -1650,6 +1653,11 @@ function resetAsk(){
 new MutationObserver(()=>{const sh=$('#layer .sheet');if(sh&&!sh.querySelector('.sxw'))sh.insertAdjacentHTML('afterbegin','<div class="sxw"><button class="sx" data-a="close" aria-label="Fermer">'+I.close+'</button></div>')}).observe($('#layer'),{childList:true});
 document.addEventListener('submit',e=>{if(e.target.id==='cform'){e.preventDefault();checkC()}});
 document.addEventListener('input',e=>{if(e.target.id==='ans'){e.target.value.trim()?ready():($('#go').disabled=true)}});
+// clavier mobile : le bandeau du bas remonte au-dessus du clavier (iPhone) et le champ reste visible
+function kb(){const v=window.visualViewport;if(!v)return;const off=Math.max(0,Math.round(innerHeight-v.height-v.offsetTop));const f=$('#foot');if(f)f.style.transform=off>0?'translateY(-'+off+'px)':'';document.body.classList.toggle('kb',off>80||(document.activeElement?.tagName==='INPUT'&&!matchMedia('(pointer:fine)').matches))}
+if(window.visualViewport){visualViewport.addEventListener('resize',kb);visualViewport.addEventListener('scroll',kb)}
+document.addEventListener('focusin',e=>{if(e.target.tagName!=='INPUT')return;kb();setTimeout(()=>{kb();const r=e.target.getBoundingClientRect(),v=window.visualViewport,h=v?v.height:innerHeight,foot=$('#foot')?.offsetHeight||0;if(r.bottom>h-foot-12||r.top<70)window.scrollBy({top:r.bottom-(h-foot-24),behavior:'smooth'})},350)});
+document.addEventListener('focusout',()=>setTimeout(kb,100));
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('#layer').innerHTML){closeSheet();return}
  if(!R||R.mode==='done')return;
