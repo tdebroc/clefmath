@@ -1328,11 +1328,31 @@ GEN.push(
  {lv:6,f:()=>{const p=ri(105,295),n=ri(3,8),r=ri(10,99),T=n*p+r;return Q('Un rouleau de ruban mesure '+fmtN(T,2)+' m. On coupe '+n+' morceaux de '+fmtN(p,2)+' m. Quelle longueur reste-t-il, en m ?',r,2,n+' × '+fmtN(p,2)+' = '+fmtN(n*p,2)+' m, puis '+fmtN(T,2)+' − '+fmtN(n*p,2)+' = '+fmtN(r,2)+' m.')}},
  {lv:6,f:()=>{const b=ri(6,25),q=ri(15,120),r=ri(1,b-1);return Q('Division euclidienne : diviseur '+b+', quotient '+q+', reste '+r+'. Quel est le dividende ?',b*q+r,0,b+' × '+q+' + '+r+' = '+fmtN(b*q+r)+'.')}}
 );
+// exercices supplémentaires pour les bilans (jamais vus en atelier : nombres tirés au hasard)
+const ROM=n=>[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].reduce((r,[v,l])=>{while(n>=v){r+=l;n-=v}return r},'');
+const RANKS=[['unités',0],['dizaines',1],['centaines',2],['unités de mille',3],['dizaines de mille',4],['centaines de mille',5],['millions',6]];
+GEN.push(
+ {lv:2,p:[0],f:()=>{const n=ri(14,2999);return Q('Quel nombre est écrit en chiffres romains : '+ROM(n)+' ?',n,0,ROM(n)+' = '+fmtN(n)+'. On additionne les symboles ; un symbole placé avant un plus grand se retranche (IV = 4, XC = 90).')}},
+ {lv:1,p:[0],f:()=>{const n=ri(1000000,9999999),r=rpick(RANKS),d=Math.floor(n/P10(r[1]))%10;return Q('Dans '+fmtN(n)+', quel est le chiffre des '+r[0]+' ?',d,0,'On repère le rang dans le tableau de numération : le chiffre des '+r[0]+' est '+d+'.')}},
+ {lv:2,p:[0],f:()=>{const pw=[5,4,3,2,1,0].filter(()=>rnd()<.6);if(pw.length<3)pw.splice(0,pw.length,5,3,1);const t=pw.map(k=>[ri(1,9),k]),n=t.reduce((a,[d,k])=>a+d*P10(k),0);
+  return Q('Quel nombre est égal à '+t.map(([d,k])=>k?'('+d+' × '+fmtN(P10(k))+')':String(d)).join(' + ')+' ?',n,0,'On place chaque chiffre à son rang, avec des zéros dans les rangs vides : '+fmtN(n)+'.')}},
+ {lv:2,p:[0],f:()=>{const den=rpick([10,100,1000]),k=String(den).length-1,n=ri(101,99999);return Q('Écris '+fmtN(n)+'/'+fmtN(den)+' en écriture décimale.',n,k,'Diviser par '+fmtN(den)+' : '+k+' chiffre'+(k>1?'s':'')+' après la virgule, soit '+fmtN(n,k)+'.')}},
+ {lv:3,p:[0],f:()=>{const n=ri(10000,999999),u=rpick([['dixièmes',2],['centièmes',1]]),r=Math.floor(n/P10(u[1]));return Q('Combien y a-t-il de '+u[0]+' en tout dans '+fmtN(n,3)+' ?',r,0,'On garde tous les chiffres jusqu\'aux '+u[0]+' : '+fmtN(r)+'.')}},
+ {lv:1,p:[0],f:()=>{const n=ri(10000,999999),r=rpick([['dixièmes',2],['centièmes',1],['millièmes',0]]),d=Math.floor(n/P10(r[1]))%10;return Q('Dans '+fmtN(n,3)+', quel est le chiffre des '+r[0]+' ?',d,0,'Après la virgule : dixièmes, puis centièmes, puis millièmes.')}},
+ {lv:2,p:[1],f:()=>{let st=rpick([1,2,5,10,20,25,50]),a=ri(1000,9999);const k=rpick([0,1,2]);if(rnd()<.5)st=-st;const v=[a,a+st,a+2*st,a+3*st];return Q('Quel nombre vient ensuite dans la suite '+v.slice(0,3).map(x=>fmtN(x,k)).join(' ; ')+' ; … ?',v[3],k,'On '+(st>0?'ajoute ':'retire ')+fmtN(Math.abs(st),k)+' à chaque fois.')}},
+ {lv:2,p:[1],f:()=>{if(rnd()<.5){const d=ri(3,15);let a=ri(1,2*d),b=ri(1,2*d);if(a===b)b++;return signQ(a+'/'+d+' … '+b+'/'+d,a<b?'<':'>','Même dénominateur : on compare les numérateurs.')}
+  const n=ri(1,12);let a=ri(2,15),b=ri(2,15);if(a===b)b++;return signQ(n+'/'+a+' … '+n+'/'+b,a>b?'<':'>','Même numérateur : plus le dénominateur est grand, plus les parts sont petites.')}},
+ {lv:3,p:[1],f:()=>{const a=ri(100,9998),A=fmtN(a,2),B=fmtN(a+1,2),ok=fmtN(a*10+ri(1,9),3);return{y:'mcq',q:'Quel nombre peut-on intercaler entre '+A+' et '+B+' ?',c:[ok,fmtN(a*10-ri(1,9),3),fmtN((a+1)*10+ri(1,9),3),fmtN(a+2,2)],x:'En millièmes : '+fmtN(a*10,3)+' et '+fmtN(a*10+10,3)+'. Tout nombre entre les deux convient, par exemple '+ok+'.'}}}
+);
 // exercices générés par thème de période (indices dans GEN) ; niveau minimal pour le bilan expert
 const PG=[[2,9,10,17,21,26],[3,4,6,8,9,10,11,17,18],[0,1,5,7,12,13,14,15,16,19,20,22,23,24,25,27,28]],PGMIN=[3,3,4];
-const BX={2:{n:'Corsé',d:'Plus exigeant que le bilan',q:'7 questions du cours + 8 exercices tirés au hasard',bonus:30},3:{n:'Expert',d:'Les exercices les plus difficiles de la période, nouveaux à chaque essai',q:'12 exercices',bonus:60}};
+const BX={2:{n:'Corsé',d:'Plus exigeant que le bilan',q:'15 exercices plus exigeants',bonus:30},3:{n:'Expert',d:'Les exercices les plus difficiles de la période, nouveaux à chaque essai',q:'12 exercices',bonus:60}};
 const isBx=i=>/^b\dx[23]$/.test(String(i));
-function genP(p,minLv,n){const pool=PG[p].map(k=>GEN[k]).filter(g=>g&&g.lv>=minLv),out=[];let last=null,t=0;while(out.length<n&&t++<300){const g=rpick(pool);if(g===last&&pool.length>1)continue;const q=g.f();if(!q)continue;last=g;out.push(q)}return out}
+// textes des questions d'atelier et de cours : un bilan ne les reprend jamais
+let AT=null;const seenAt=()=>AT||(AT=new Set(L.flatMap(l=>l.quiz.map(q=>q.q).concat(l.lesson.filter(c=>c.k).map(c=>c.k.q)))));
+const PGi=p=>[...PG[p],...GEN.map((g,k)=>g.p&&g.p.includes(p)?k:-1).filter(k=>k>=0)];
+// bilan : on passe par chaque type d'exercice (ordre mélangé) pour varier au maximum
+function genP(p,minLv,n,maxLv=6){const pool=PGi(p).map(k=>GEN[k]).filter(g=>g&&g.lv>=minLv&&g.lv<=maxLv),out=[];let deck=[],t=0;while(out.length<n&&t++<400){if(!deck.length)deck=shuffle(pool);const q=deck.pop().f();if(q&&!(seenAt().has(q.q)&&!q.v&&!q.items))out.push(q)}return out}
 function genSet(d,n){const out=[];let last=null,g0=0;while(out.length<n&&g0++<300){const own=GEN.filter(g=>g.lv===d),all=GEN.filter(g=>g.lv<=d),g=(own.length&&rnd()<.55)?rpick(own):rpick(all);if(g===last)continue;const q=g.f();if(!q)continue;last=g;out.push(q)}return out}
 
 /* ---------- accueil : ceinture et jeux ---------- */
@@ -1457,7 +1477,7 @@ function sheet(i){
  const open=boss?bossOpen(p):unlocked(+i),num=boss?0:inP(p).indexOf(l)+1;
  let h='<div class="veil" data-a="close"><div class="sheet" role="dialog" aria-modal="true" aria-label="'+esc(l.t)+'"><span class="tag" style="--c:'+l.d+'">'+P[p].k+' · '+(boss?'Bilan':'Niveau '+num)+'</span><h2>'+esc(l.t)+'</h2><p>'+esc(l.s)+'</p>';
  if(!open)h+='<div class="row"><span style="color:#b4b9cc;display:flex">'+I.lock+'</span><div><b>Niveau verrouillé</b><span>'+(boss?'Réussissez les '+inP(p).length+' ateliers de la période à 80 % pour le débloquer.':num===1?'Validez le bilan de la '+P[p-1].k.toLowerCase()+' pour ouvrir cette période.':'Réussissez l\'atelier précédent à 80 % pour le débloquer.')+'</span></div></div><button class="btn wide ghost" data-a="close">D\'accord</button>';
- else if(boss){h+='<div class="row">'+I.pencil+'<div><b>Le bilan</b><span>15 questions tirées des ateliers de la période. 80 % pour la valider.'+(o.best?' Meilleur score : '+Math.round(o.best*100)+' %':'')+'</span></div></div>'+
+ else if(boss){h+='<div class="row">'+I.pencil+'<div><b>Le bilan</b><span>15 questions nouvelles sur les thèmes de la période, différentes de celles des ateliers, avec des nombres qui changent à chaque essai. 80 % pour la valider.'+(o.best?' Meilleur score : '+Math.round(o.best*100)+' %':'')+'</span></div></div>'+
   '<div class="row" style="align-items:flex-start">'+I.list+'<div><b>Conseils avant de commencer</b><span>Lisez bien chaque question. '+P[p].tip+'</span></div></div>'+
   '<div class="skills"><b style="font-weight:700">Je sais…</b> <span style="font-size:14px;color:var(--soft)">(cochez ce que vous maîtrisez)</span>'+P[p].skills.map(([g,list],gi)=>'<h3>'+esc(g)+'</h3>'+list.map((s,si)=>{const id=P[p].sk+gi+'-'+si;return '<label for="'+id+'"><input type="checkbox" id="'+id+'" data-a="skill" data-k="'+id+'"'+(S.skills[id]?' checked':'')+'>'+esc(s)+'</label>'}).join('')).join('')+'</div>'+
   '<button class="btn wide gold" data-a="quiz" data-i="'+i+'">Lancer le bilan</button>'+
@@ -1488,8 +1508,8 @@ function drawLesson(){
 /* ---------- atelier / bilan / révision ---------- */
 function quiz(i){
  closeSheet();let qs,title,col;
- if(isBoss(i)){const p=bossP(i);qs=shuffle(inP(p).flatMap(l=>shuffle(l.quiz.map((q,j)=>qid(l,j))).slice(0,3)));title='Bilan · '+P[p].k;col=P[p].boss.d}
- else if(isBx(i)){const p=+String(i)[1],k=+String(i)[3];qs=k===2?shuffle([...shuffle(inP(p).flatMap(l=>l.quiz.map((q,j)=>qid(l,j)))).slice(0,7),...genP(p,1,8)]):genP(p,PGMIN[p],12);title='Bilan '+BX[k].n.toLowerCase()+' · '+P[p].k;col=k===3?'#25262b':'#d9480f'}
+ if(isBoss(i)){const p=bossP(i);qs=genP(p,1,15,4);title='Bilan · '+P[p].k;col=P[p].boss.d}
+ else if(isBx(i)){const p=+String(i)[1],k=+String(i)[3];qs=k===2?genP(p,[2,2,3][p],15):genP(p,PGMIN[p],12);title='Bilan '+BX[k].n.toLowerCase()+' · '+P[p].k;col=k===3?'#25262b':'#d9480f'}
  else if(i==='daily'){rnd=seeded(+day().replace(/-/g,''));qs=genSet(Math.max(3,Math.min(6,beltIdx(S.xp)+2)),5);rnd=Math.random;title='Défi du jour';col='#e0661c'}
  else if(/^d\d$/.test(String(i))){const k=+String(i).slice(1);qs=genSet(k,8);title='Dojo · ceinture '+BELTS[k].n.toLowerCase();col='#3846b0'}
  else if(i==='review'){qs=shuffle(S.wrong.filter(getQ)).slice(0,10);title='Révision';col='#e0661c'}
