@@ -8,7 +8,7 @@ Un parcours ludique pour revoir la numération de l'école primaire et **aider s
 
 Chaque niveau suit le même rythme :
 
-1. **Le cours** : des fiches courtes, illustrées, avec une question de vérification à presque chaque étape. Le bouton « Écouter » les lit à voix haute.
+1. **Le cours** : des fiches courtes, illustrées, avec une question de vérification à presque chaque étape. Le bouton « Écouter » les lit à voix haute. +5 points par bonne réponse au premier passage.
 2. **L'atelier** : 12 à 15 exercices. Il faut **80 %** de bonnes réponses pour débloquer le niveau suivant.
 3. **Avec votre enfant** : chaque cours se termine par des idées concrètes à faire à la maison.
 
@@ -21,6 +21,9 @@ Histoire du nombre · Le nombre entier · Notion de fraction · Fraction décima
 
 **1ère année · Période 2 : ordre et repérage**
 Comparer et repérer (droite graduée) · Ordonner, encadrer, intercaler · Valeurs approchées et arrondis · Fractions : décomposer, comparer · Fractions égales, demi-droite
+
+**1ère année · Période 3 : les quatre opérations**
+Addition et soustraction · La multiplication · La multiplication posée · La division : le sens · La division euclidienne posée · La division décimale
 
 ## Technique
 

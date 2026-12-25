@@ -234,6 +234,16 @@ table.voc td{border-bottom:2px solid var(--line);padding:6px 8px;font-weight:700
 .check.right{background:var(--okT);color:var(--okD)}.check.wrong{background:var(--badT);color:var(--badD)}
 .check p{margin:4px 0 0;font-weight:700;color:var(--ink)}
 
+/* opérations posées */
+.pose,.pot{font:600 22px/1.35 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;background:#fff;padding:12px 18px;border-radius:12px}
+.pose{text-align:right}
+.pose .tot{border-top:2.5px solid var(--ink)}
+.pot{display:flex;align-items:flex-start}
+.pot .l{padding-right:12px;border-right:2.5px solid var(--ink)}
+.pot .r{padding-left:10px}
+.pot .r .d{border-bottom:2.5px solid var(--ink);padding-right:14px}
+@media(max-width:480px){.pose,.pot{font-size:18px}}
+
 /* fractions et tableaux */
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 3px;font-weight:800}
 .fr b:first-child{border-bottom:2.5px solid currentColor;padding:0 3px}
@@ -429,6 +439,11 @@ const nline=({a=0,b=1,n=10,lab,mid,pts=[]})=>{
  pts.forEach(([nm,i])=>{const x=X(i);s+=nm?'<path d="M'+(x-6)+' 50l12 12M'+(x+6)+' 50l-12 12" stroke="#ef4f4f" stroke-width="3.2" stroke-linecap="round"/><text x="'+x+'" y="36" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="20" fill="#cc3434">'+esc(nm)+'</text>'
   :'<path d="M'+x+' 14v26" stroke="#ef4f4f" stroke-width="3.2" stroke-linecap="round"/><path d="M'+(x-7)+' 32l7 9 7-9" fill="none" stroke="#ef4f4f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'});
  return s+'</svg>'};
+
+// opération posée : lignes alignées à droite ; tot = index des lignes précédées d'un trait
+const pose=(lines,tot=[lines.length-1])=>'<div class="pose" role="img" aria-label="Opération posée">'+lines.map((l,i)=>'<div'+(tot.includes(i)?' class="tot"':'')+'>'+esc(l)+'</div>').join('')+'</div>';
+// division posée (potence) : dividende, diviseur, quotient, étapes
+const potence=(a,b,q,steps)=>'<div class="pot" role="img" aria-label="Division posée"><div class="l">'+[' '+a,...steps].map(t=>'<div>'+esc(t)+'</div>').join('')+'</div><div class="r"><div class="d">'+esc(b)+'</div><div>'+esc(q)+'</div></div></div>';
 
 /* ---------- contenu pédagogique (période 1) ---------- */
 // Types : mcq {c:[bonne,...]}, tf {a}, in {a:[...]}, dict {say,a}, sort {cats,items:[[x,k]]}, pairs {p:[[a,b]]}
@@ -829,13 +844,240 @@ const SKILLS2=[
  ['Fractions',['Décomposer en entier + fraction < 1 et encadrer','Comparer des fractions (unité, même numérateur, même dénominateur)','Trouver des fractions égales','Placer et lire une fraction sur une demi-droite']]
 ];
 
+/* ---------- période 3 : les quatre opérations ---------- */
+const L3=[
+{id:'N1',t:'Addition et soustraction',s:'Calculer astucieusement, poser, estimer',c:'#4a5bd4',d:'#3846b0',
+ lesson:[
+ {h:`Somme, termes : les bons mots`,b:`<p>L'addition est l'opération qui permet de calculer la <b>somme</b> de deux nombres, appelés les <b>termes</b>.</p><div class="key">125 + 37 = 162 → 162 est la <b>somme</b> de 125 et de 37</div><p>On dit « on <b>calcule</b> une somme » et « on <b>effectue</b> une addition ».</p><div class="warn">On n'additionne que des grandeurs de même nature, dans la même unité. 2 m + 30 cm ? On convertit d'abord : 200 cm + 30 cm = 230 cm.</div>`,
+  k:{y:'mcq',q:`Dans 125 + 37 = 162, que représente 162 ?`,c:['La somme','La différence','Le produit','Un terme'],x:`125 et 37 sont les termes, 162 est la somme.`}},
+ {h:`Trois propriétés de l'addition`,b:`<ol><li><b>Zéro est neutre</b> : 54 + 0 = 54.</li><li><b>L'ordre ne compte pas</b> (commutativité) : 3 + 2 = 2 + 3 = 5.</li><li><b>On peut regrouper</b> les termes comme on veut (associativité).</li></ol><p>Ces deux dernières propriétés sont la clé du calcul astucieux.</p>`,
+  k:{y:'tf',q:`4 + 9 = 9 + 4`,a:true,x:`Dans une addition, l'ordre des termes ne change pas la somme.`}},
+ {h:`Calculer astucieusement`,b:`<p>Quand une expression ne contient que des additions, on regroupe les termes qui font des nombres « ronds » : les <b>compléments</b>.</p><div class="key">75 + 36 + 42 + 25 + 14 + 18<br>= (75 + 25) + (36 + 14) + (42 + 18)<br>= 100 + 50 + 60 = <b>210</b></div><div class="key">12,4 + 8,53 + 27,6 + 0,47<br>= (12,4 + 27,6) + (8,53 + 0,47) = 40 + 9 = <b>49</b></div><div class="warn">Les compléments se font sur des chiffres de même rang : avec 27,06 au lieu de 27,6, l'astuce ne marche plus.</div>`,
+  k:{y:'in',q:`Calcule de tête : 25 + 128 + 175 + 22`,a:['350'],x:`(25 + 175) + (128 + 22) = 200 + 150 = 350.`}},
+ {h:`L'ordre de grandeur`,b:`<p>Pour estimer un résultat, on remplace chaque nombre par un nombre proche, plus facile (terminé par des zéros).</p><div class="key">98 + 202 + 995 ≈ 100 + 200 + 1 000 = <b>1 300</b></div><p>On écrit <b>≈</b> (environ égal), pas =. Chacun arrondit à la dizaine, à la centaine ou au millier selon ce qui l'arrange.</p><div class="tip">${mascot()}<div>L'ordre de grandeur sert surtout à <b>vérifier</b> un calcul posé : si on trouve 80 210 au lieu de 8 021, on le voit tout de suite.</div></div>`,
+  k:{y:'mcq',q:`Ordre de grandeur de 45 891 + 52 365 :`,c:['100 000','50 000','10 000','1 000 000'],x:`≈ 46 000 + 52 000, soit environ 100 000.`}},
+ {h:`Poser une addition`,b:`<div class="vis">${pose(['  6 427','+ 1 594','  8 021'])}</div><ol><li>Chercher un ordre de grandeur : 6 500 + 1 500 = 8 000.</li><li>Bien poser : unités sous les unités, dizaines sous les dizaines (un chiffre par carreau).</li><li>Commencer par la colonne de droite, sans oublier les <b>retenues</b>.</li><li>Vérifier avec l'ordre de grandeur, puis écrire le résultat en ligne : 6 427 + 1 594 = 8 021.</li></ol>`,
+  k:{y:'in',q:`Calcule : 12 714 + 978`,a:['13692'],x:`12 714 + 978 = 13 692.`}},
+ {h:`Additionner des décimaux`,b:`<div class="vis">${pose(['  73,45','+ 94,70',' 168,15'])}</div><ul><li>On place les <b>virgules sous les virgules</b>.</li><li>Si besoin, on complète avec des zéros : 94,7 = 94,70.</li><li>On calcule comme pour des entiers, puis on place la virgule du résultat.</li><li>Vérification : 73 + 100 = 173, proche de 168. Le résultat est vraisemblable.</li></ul>`,
+  k:{y:'in',q:`Calcule : 564 + 36,5`,a:['600,5'],x:`564,0 + 36,5 = 600,5.`}},
+ {h:`La soustraction`,b:`<p>La soustraction permet de calculer la <b>différence</b> de deux nombres.</p><div class="key">158 − 91 = 67 → 67 est la <b>différence</b> de 158 et de 91</div><ul><li>Zéro est neutre : 54 − 0 = 54.</li><li>L'<b>ordre compte</b> : 3 − 2 n'est pas égal à 2 − 3.</li><li>On ne change pas une différence si on ajoute (ou enlève) <b>le même nombre</b> aux deux termes : 15 − 8 = 25 − 18 = 7.</li></ul><p>Cette dernière propriété est à la base de la soustraction posée « par compensation » enseignée à l'école.</p>`,
+  k:{y:'tf',q:`3 − 2 = 2 − 3`,a:false,x:`Dans une soustraction, l'ordre des termes est très important.`}},
+ {h:`Deux opérations complémentaires`,b:`<p>Toute addition donne deux soustractions : 3 + 8 = 11, donc 11 − 3 = 8 et 11 − 8 = 3.</p><div class="key">23 + … = 345 → on calcule 345 − 23 = <b>322</b></div><div class="key">… − 23 = 322 → on calcule 322 + 23 = <b>345</b></div><p>C'est ainsi qu'on trouve un <b>terme manquant</b>.</p>`,
+  k:{y:'in',q:`Complète : 47 + … = 120`,a:['73'],x:`120 − 47 = 73.`}},
+ {h:`Poser une soustraction de décimaux`,b:`<div class="vis">${pose(['  184,30','-  56,12','  128,18'])}</div><ol><li>Ordre de grandeur : 180 − 50 = 130.</li><li>Virgules sous les virgules, et un zéro pour compléter : 184,3 = 184,30.</li><li>On commence par la droite, comme une soustraction d'entiers.</li><li>On n'oublie pas la virgule du résultat : 184,3 − 56,12 = 128,18.</li></ol><p>Présentation : le calcul en ligne à gauche de la feuille, l'opération posée à droite, en face.</p>`,
+  k:{y:'in',q:`Calcule : 29,13 − 12,6`,a:['16,53'],x:`29,13 − 12,60 = 16,53.`}},
+ {h:`Avec votre enfant`,tip:true,b:`<ul><li>Travaillez tôt les <b>compléments</b> : à 10, à 50, à 100 (« 37, combien pour aller à 100 ? »).</li><li>Avant chaque opération posée, demandez « environ combien ? ».</li><li>Pour un problème, exigez la <b>phrase de conclusion</b> avec l'unité : « Il a parcouru 547 km. »</li></ul>`}
+ ],
+ quiz:[
+ {y:'in',q:`Calcule de tête : 2,5 + 3,8 + 1,5 + 14,2`,a:['22'],x:`(2,5 + 1,5) + (3,8 + 14,2) = 4 + 18 = 22.`},
+ {y:'in',q:`Calcule de tête : 7,48 + 1,03 + 4,52 + 3,47`,a:['16,5'],x:`(7,48 + 4,52) + (1,03 + 3,47) = 12 + 4,5 = 16,5.`},
+ {y:'in',q:`Calcule astucieusement : 36,99 + 45,74 + 2,01 + 13,26`,a:['98'],x:`(36,99 + 2,01) + (45,74 + 13,26) = 39 + 59 = 98.`},
+ {y:'in',q:`Calcule de tête : 557 + 149 + 43 + 51`,a:['800'],x:`(557 + 43) + (149 + 51) = 600 + 200 = 800.`},
+ {y:'mcq',q:`Ordre de grandeur de 2 543,37 + 3 482,25 :`,c:['6 000','5 000','7 000','60 000'],x:`≈ 2 500 + 3 500 = 6 000.`},
+ {y:'mcq',q:`Ordre de grandeur de 21 014 − 9 957 :`,c:['10 000','2 000','30 000','1 000'],x:`≈ 21 000 − 10 000 = 11 000, le plus proche est 10 000.`},
+ {y:'mcq',q:`Ordre de grandeur de 46 667 − 783 :`,c:['46 000','44 000','40 000','39 000'],x:`≈ 46 700 − 800 = 45 900.`},
+ {y:'in',q:`Calcule : 624,13 + 253,56`,a:['877,69'],x:`Virgules alignées : 877,69.`},
+ {y:'in',q:`Calcule : 1 027,17 − 934,6`,a:['92,57'],x:`1 027,17 − 934,60 = 92,57.`},
+ {y:'in',q:`Calcule : 148 − 58,23`,a:['89,77'],x:`148,00 − 58,23 = 89,77.`},
+ {y:'in',q:`Au départ, le compteur d'une voiture indique 24 815 km ; à l'arrivée, 25 362 km. Combien de km ont été parcourus ?`,a:['547','547km'],x:`25 362 − 24 815 = 547 km.`},
+ {y:'in',q:`Une randonnée part de 1 135 m d'altitude et grimpe jusqu'à 2 010 m. Quel est le dénivelé, en mètres ?`,a:['875','875m'],x:`2 010 − 1 135 = 875 m.`},
+ {y:'mcq',q:`Quel nombre manque ? … − 23 = 322`,c:['345','299','322','355'],x:`322 + 23 = 345.`},
+ {y:'tf',q:`On ne change pas une différence si on ajoute 10 à chacun de ses deux termes.`,a:true,x:`15 − 8 = 25 − 18 = 7.`}
+ ]},
+
+{id:'N2',t:'La multiplication',s:'Sens, vocabulaire, calcul mental',c:'#ff8a3d',d:'#e0661c',
+ lesson:[
+ {h:`À quoi sert une multiplication ?`,b:`<p>Premier sens appris à l'école : une <b>addition répétée</b> du même nombre, pour calculer un tout fait de parts égales.</p><div class="key">4 ballons + 4 ballons + 4 ballons = 12 ballons<br>c'est <b>3 fois 4 ballons</b> = 12 ballons</div><p>Plus tard, elle servira aussi à comparer deux quantités (« 3 fois plus ») ou à calculer une aire.</p>`,
+  k:{y:'mcq',q:`5 + 5 + 5 + 5 = ?`,c:['4 × 5','5 + 4','5 × 5','4 + 5'],x:`4 fois le nombre 5 : 4 × 5 = 20.`}},
+ {h:`Facteurs et produit`,b:`<p>La multiplication permet de calculer le <b>produit</b> de deux nombres, appelés <b>facteurs</b>.</p><div class="key">5 × 3 = 15 → 15 est le <b>produit</b> de 5 par 3</div><p>On « calcule un produit », on « effectue une multiplication ». Savoir nommer une expression :</p><ul><li>A = 125 + 77 : A est la <b>somme</b> de 125 et de 77.</li><li>B = 75 − 36 : B est la <b>différence</b> de 75 et de 36.</li><li>C = 87 × 4 : C est le <b>produit</b> de 87 par 4.</li></ul>`,
+  k:{y:'mcq',q:`D = 82 × 5. D est…`,c:['le produit de 82 par 5','la somme de 82 et de 5','la différence de 82 et de 5','le quotient de 82 par 5'],x:`Un résultat de multiplication est un produit.`}},
+ {h:`Le saviez-vous ? La corde à nœuds`,b:`<p>« Multiplier » vient du latin <i>multiplicare</i> : <b>plier plusieurs fois</b>.</p><p>Dans l'Égypte ancienne et au Moyen Âge, les bâtisseurs n'avaient pas de mètre. Ils utilisaient une <b>corde à 13 nœuds</b> (12 intervalles égaux), qu'ils pliaient pour mesurer.</p><p>Tendue en triangle de côtés 3, 4 et 5 intervalles, elle donnait un <b>angle droit</b> parfait.</p>`,
+  k:{y:'tf',q:`Un triangle de côtés 3, 4 et 5 a un angle droit.`,a:true,x:`C'est l'astuce de la corde à 13 nœuds.`}},
+ {h:`Propriétés pour calculer vite`,b:`<ul><li><b>Zéro est absorbant</b> : 53 × 0 = 0.</li><li><b>Un est neutre</b> : 36 × 1 = 36.</li><li>L'ordre des facteurs ne change pas le produit, et on peut les <b>regrouper</b>.</li></ul><div class="key">2 × 6,14 × 5 = (2 × 5) × 6,14 = 10 × 6,14 = <b>61,4</b></div><div class="key">25 × 5,6 × 4 × 47,8 × 0 × 3 675 = <b>0</b> (il y a un zéro !)</div>`,
+  k:{y:'in',q:`Calcule astucieusement : 25 × 5,6 × 4`,a:['560'],x:`(25 × 4) × 5,6 = 100 × 5,6 = 560.`}},
+ {h:`Les produits à connaître par cœur`,b:`<div class="trio"><div><small>Pour faire 1</small><b>0,5 × 2 · 0,25 × 4 · 0,125 × 8</b></div><div><small>Pour faire 100</small><b>50 × 2 · 25 × 4 · 12,5 × 8</b></div><div><small>Pour faire 1 000</small><b>500 × 2 · 250 × 4 · 125 × 8</b></div></div><p>Et aussi : 15 × 2 = 30, 15 × 4 = 60, 15 × 6 = 90, 75 × 2 = 150.</p><div class="key">1,25 × 5,14 × 8 = (1,25 × 8) × 5,14 = 10 × 5,14 = <b>51,4</b></div>`,
+  k:{y:'in',q:`Calcule : 8 × 0,125`,a:['1'],x:`0,125 × 8 = 1, à connaître par cœur.`}},
+ {h:`Les tables, avec du sens`,b:`<p>4 × 3 se lit « 4 multiplié par 3 » : on prend 4 et on le répète 3 fois, soit <b>3 fois 4</b>. Le résultat est le même que 4 fois 3, mais le sens n'est pas le même.</p><p>Deux façons de réciter une table :</p><ul><li>« 4 fois 1, 4 fois 2, 4 fois 3… » : surtout de la mémoire.</li><li>« 1 fois 4, 2 fois 4, 3 fois 4… » : on ajoute 4 à chaque ligne, on peut <b>reconstruire</b> un résultat oublié.</li></ul><div class="key">Apprendre à l'endroit <b>et à l'envers</b> : 42 = 6 × 7 = 7 × 6 = 2 × 21 = 3 × 14 = 42 × 1</div>`,
+  k:{y:'mcq',q:`Quel produit n'est PAS égal à 42 ?`,c:['4 × 12','6 × 7','2 × 21','3 × 14'],x:`4 × 12 = 48.`}},
+ {h:`Multiplier par 10, 100, 1 000`,b:`<p>Le résultat est 10, 100, 1 000 fois <b>plus grand</b> : on décale la virgule vers la <b>droite</b> d'autant de rangs que de zéros.</p><div class="key">12,67 × 10 = 126,7<br>24,67 × 1 000 = 24 670 (on ajoute un zéro pour le 3e rang)</div>`,
+  k:{y:'in',q:`Calcule : 2,34 × 100`,a:['234'],x:`Virgule décalée de 2 rangs vers la droite.`}},
+ {h:`Multiplier par 0,1 ; 0,01 ; 0,001`,b:`<div class="warn">Multiplier ne donne pas toujours un résultat plus grand !</div><p>Multiplier par 0,1, c'est rendre le nombre 10 fois <b>plus petit</b> (comme diviser par 10). On décale la virgule vers la <b>gauche</b>.</p><div class="key">12 × 0,1 = 1,2<br>253,4 × 0,01 = 2,534 (2 rangs vers la gauche)</div>`,
+  k:{y:'in',q:`Calcule : 34 × 0,001`,a:['0,034'],x:`3 rangs vers la gauche : 0,034.`}},
+ {h:`Astuces de calcul mental`,b:`<ul><li><b>× 11</b> : 36 × 11 = 36 × 10 + 36 = 396. Astuce : on écrit la somme des chiffres (3 + 6 = 9) entre les deux.</li><li><b>× 99</b> : 24 × 99 = 24 × 100 − 24 = 2 376.</li><li><b>Calcul en ligne</b> si un facteur n'a qu'un chiffre : 5 432 × 6 = 32 592, en gardant les retenues dans sa tête.</li></ul>`,
+  k:{y:'in',q:`Calcule : 45 × 11`,a:['495'],x:`450 + 45 = 495 (4 + 5 = 9 au milieu).`}},
+ {h:`Avec votre enfant`,tip:true,b:`<ul><li>5 minutes de tables par jour valent mieux qu'une heure le dimanche.</li><li>Posez les questions <b>dans les deux sens</b> : « 6 × 7 ? » puis « 42, c'est quelle table ? ».</li><li>Jeu de cartes : on tire deux cartes, le premier qui donne le produit gagne la manche.</li></ul>`}
+ ],
+ quiz:[
+ {y:'in',q:`7 × 8 = ?`,a:['56'],x:`7 × 8 = 56.`},
+ {y:'in',q:`9 × 6 = ?`,a:['54'],x:`9 × 6 = 54.`},
+ {y:'in',q:`Calcule : 4 × 12,5`,a:['50'],x:`12,5 × 8 = 100, donc 12,5 × 4 = 50.`},
+ {y:'in',q:`Calcule : 5 × 0,4`,a:['2'],x:`0,4 × 5 = 2.`},
+ {y:'in',q:`Calcule astucieusement : 25 × 61,36 × 4`,a:['6136'],x:`(25 × 4) × 61,36 = 100 × 61,36 = 6 136.`},
+ {y:'in',q:`Calcule astucieusement : 15 × 12,5 × 4 × 8`,a:['6000'],x:`(15 × 4) × (12,5 × 8) = 60 × 100 = 6 000.`},
+ {y:'in',q:`Calcule : 50 × 2 × 33 × 0 × 30`,a:['0'],x:`Zéro est absorbant.`},
+ {y:'mcq',q:`5,45 × … = 5 450`,c:['1 000','100','10','0,1'],x:`Virgule décalée de 3 rangs vers la droite.`},
+ {y:'mcq',q:`0,014 × … = 1,4`,c:['100','10','1 000','0,01'],x:`2 rangs vers la droite.`},
+ {y:'in',q:`Calcule : 447 × 0,1`,a:['44,7'],x:`1 rang vers la gauche.`},
+ {y:'in',q:`Calcule : 2 000 × 0,01`,a:['20'],x:`2 rangs vers la gauche.`},
+ {y:'in',q:`Calcule en ligne : 418 × 4`,a:['1672'],x:`400 × 4 + 18 × 4 = 1 600 + 72 = 1 672.`},
+ {y:'in',q:`Calcule : 24 × 99`,a:['2376'],x:`2 400 − 24 = 2 376.`},
+ {y:'tf',q:`Multiplier un nombre donne toujours un résultat plus grand.`,a:false,x:`12 × 0,1 = 1,2 : plus petit que 12.`}
+ ]},
+
+{id:'N3',t:'La multiplication posée',s:'Entiers, décimaux, place de la virgule',c:'#2bb673',d:'#1f9a5e',
+ lesson:[
+ {h:`Par un nombre à un chiffre`,b:`<div class="vis">${pose(['  418','×   4','1 672'])}</div><p>On commence par les unités : 8 × 4 = 32, on écrit 2, on retient 3. Puis 1 × 4 + 3 = 7. Puis 4 × 4 = 16.</p>`,
+  k:{y:'in',q:`Calcule : 312 × 3`,a:['936'],x:`312 × 3 = 936.`}},
+ {h:`Par un nombre à plusieurs chiffres`,b:`<div class="vis">${pose(['    435','×    27','  3 045','+ 8 700',' 11 745'],[2,4])}</div><ul><li>On met sur la 1re ligne le nombre qui a le plus de chiffres.</li><li>1re ligne : 435 × 7 = 3 045.</li><li>2e ligne : 435 × 20 = 8 700 (le 0 des unités, puis 435 × 2).</li><li>On additionne les lignes : 11 745.</li></ul>`,
+  k:{y:'mcq',q:`Dans 435 × 27, que vaut la 2e ligne ?`,c:['435 × 20 = 8 700','435 × 2 = 870','435 × 7 = 3 045','27 × 4 = 108'],x:`Le 2 de 27 vaut 2 dizaines : 435 × 20.`}},
+ {h:`Zéros intercalés et multiples de 10`,b:`<p><b>Zéro intercalé</b> (5 241 × 306) : on met le nombre avec le zéro en 2e ligne, et on ne fait <b>pas de ligne</b> pour le zéro (on décale directement de deux rangs).</p><p><b>Multiples de 10</b> : on ne s'occupe pas des zéros pendant le calcul, on les rajoute à la fin.</p><div class="key">450 × 170 = (45 × 17) × 100 = 765 × 100 = <b>76 500</b></div>`,
+  k:{y:'in',q:`Calcule : 370 × 640`,a:['236800'],x:`37 × 64 = 2 368, puis on ajoute les 2 zéros.`}},
+ {h:`Multiplier deux décimaux`,b:`<div class="warn">Erreur classique : 5,5 × 3,5 n'est pas 15,25 (on ne multiplie pas les parties entières et décimales séparément). La bonne réponse est 19,25.</div><ol><li>Ordre de grandeur : 5,64 × 2,7 ≈ 6 × 3 = 18.</li><li>On pose sans aligner les virgules et on calcule comme avec des entiers : 564 × 27 = 15 228.</li><li>On <b>compte les chiffres après la virgule</b> dans les deux facteurs : 2 + 1 = 3.</li><li>Le résultat en a autant : <b>15,228</b>, proche de 18 : vraisemblable.</li></ol>`,
+  k:{y:'in',q:`Calcule : 1,5 × 1,2`,a:['1,8','1,80'],x:`15 × 12 = 180, 2 chiffres après la virgule : 1,80 = 1,8.`}},
+ {h:`Toujours vérifier l'ordre de grandeur`,b:`<p>138 × 2,07 : ordre de grandeur 140 × 2 = 280.</p><div class="key">Sans virgule : 138 × 207 = 28 566 → 2 chiffres après la virgule : <b>285,66</b>, proche de 280.</div><p>Si on avait trouvé 2 856,6 ou 28,566, l'ordre de grandeur aurait montré l'erreur de virgule.</p>`,
+  k:{y:'mcq',q:`Ordre de grandeur de 56,7 × 8,09 :`,c:['environ 480','environ 48','environ 4 800','environ 64'],x:`≈ 60 × 8 = 480 (le résultat exact est 458,703).`}},
+ {h:`Déduire d'un résultat connu`,b:`<p>On sait que 45 × 84 = 3 780.</p><ul><li>4,5 × 84 = 378 (un facteur 10 fois plus petit)</li><li>4,5 × 8,4 = 37,8</li><li>450 × 840 = 378 000</li><li>0,45 × 0,84 = 0,378</li></ul><p>Même règle : on compte les chiffres après la virgule, et on supprime les zéros inutiles (37,80 = 37,8).</p>`,
+  k:{y:'in',q:`Sachant que 45 × 84 = 3 780, calcule 0,45 × 0,84`,a:['0,378','0,3780'],x:`4 chiffres après la virgule : 0,3780 = 0,378.`}},
+ {h:`Placer la virgule`,b:`<p>Le calcul sans virgule est fait, il reste à placer la virgule (en ajoutant des zéros si besoin) :</p><ul><li>12,7 × 2,4 → 3048 → <b>30,48</b> (1 + 1 = 2 chiffres)</li><li>25,4 × 1,05 → 26670 → 26,670 = <b>26,67</b></li><li>0,245 × 0,125 → 30625 → <b>0,030625</b> (6 chiffres : on ajoute des zéros devant)</li></ul>`,
+  k:{y:'in',q:`0,14 × 5,9 donne 826 sans virgule. Quel est le résultat ?`,a:['0,826'],x:`2 + 1 = 3 chiffres après la virgule.`}},
+ {h:`Avec votre enfant`,tip:true,b:`<ul><li>Posez les multiplications sur du <b>papier quadrillé</b> : un chiffre par carreau.</li><li>Ordre de grandeur avant, vérification après : c'est le réflexe qui évite les erreurs de virgule.</li><li>Une fois le calcul fini, la calculatrice peut servir à <b>vérifier</b>, pas à calculer.</li></ul>`}
+ ],
+ quiz:[
+ {y:'in',q:`Calcule : 435 × 27`,a:['11745'],x:`3 045 + 8 700 = 11 745.`},
+ {y:'in',q:`Calcule : 5 241 × 306`,a:['1603746'],x:`5 241 × 6 = 31 446 et 5 241 × 300 = 1 572 300.`},
+ {y:'in',q:`Calcule : 545,4 × 3,2`,a:['1745,28'],x:`5 454 × 32 = 174 528, 2 chiffres après la virgule.`},
+ {y:'in',q:`Calcule : 56,7 × 8,09`,a:['458,703'],x:`567 × 809 = 458 703, 3 chiffres après la virgule.`},
+ {y:'in',q:`Calcule : 67,9 × 50,7`,a:['3442,53'],x:`679 × 507 = 344 253, 2 chiffres après la virgule.`},
+ {y:'in',q:`Calcule : 740 × 0,39`,a:['288,6','288,60'],x:`74 × 39 = 2 886, puis 740 × 0,39 = 288,6.`},
+ {y:'in',q:`Calcule : 84,07 × 7,35`,a:['617,9145'],x:`8 407 × 735 = 6 179 145, 4 chiffres après la virgule.`},
+ {y:'mcq',q:`Sachant que 45 × 84 = 3 780 : 450 × 840 = ?`,c:['378 000','37 800','3 780 000','378'],x:`Deux facteurs 10 fois plus grands : 100 fois plus grand.`},
+ {y:'in',q:`Sachant que 45 × 84 = 3 780, calcule 4,5 × 8,4`,a:['37,8','37,80'],x:`2 chiffres après la virgule : 37,80.`},
+ {y:'in',q:`25,4 × 1,05 donne 26670 sans virgule. Quel est le résultat ?`,a:['26,67','26,670'],x:`3 chiffres après la virgule : 26,670 = 26,67.`},
+ {y:'in',q:`0,007 × 573,2 donne 40124 sans virgule. Quel est le résultat ?`,a:['4,0124'],x:`3 + 1 = 4 chiffres après la virgule.`},
+ {y:'tf',q:`5,5 × 3,5 = 15,25`,a:false,x:`5,5 × 3,5 = 19,25.`},
+ {y:'mcq',q:`Inès fait 24 tours d'une piste de 1,468 km. Malo fait 10 tours d'un circuit de 3,529 km. Qui a couru le plus ?`,c:['Malo (35,29 km)','Inès (35,232 km)','Ils ont couru la même distance'],x:`24 × 1,468 = 35,232 et 10 × 3,529 = 35,29.`}
+ ]},
+
+{id:'N4',t:'La division : le sens',s:'Partager, vocabulaire, deux types de division',c:'#ff5fa2',d:'#d9407f',
+ lesson:[
+ {h:`Diviser, c'est partager équitablement`,b:`<p>3 enfants se partagent 18 billes. Combien chacun ?</p><div class="vis">${potence('18','3','6',['-18','  0'])}</div><div class="key">18 : 3 = 6 → chaque enfant aura 6 billes.<br>18 est le <b>dividende</b>, 3 le <b>diviseur</b>, 6 le <b>quotient</b>.</div><p>Le quotient dit <b>combien de fois</b> le diviseur est contenu dans le dividende : « dans 18, combien de fois 3 ? ». « Division » vient du latin <i>dividere</i> : partager.</p>`,
+  k:{y:'mcq',q:`Dans 18 : 3 = 6, quel est le diviseur ?`,c:['3','18','6','0'],x:`On divise 18 (dividende) par 3 (diviseur).`}},
+ {h:`L'inverse de la multiplication`,b:`<div class="key">Dividende : diviseur = quotient ⟺ dividende = diviseur × quotient<br>18 : 3 = 6 ⟺ 18 = 3 × 6</div><p>Pour trouver un nombre manquant dans un produit, on divise :</p><div class="key">7 × … = 56 → 56 : 7 = <b>8</b></div><p>D'où l'importance des tables à l'endroit <b>et à l'envers</b>.</p>`,
+  k:{y:'in',q:`Complète : 7 × … = 56`,a:['8'],x:`56 : 7 = 8.`}},
+ {h:`Quatre propriétés`,b:`<ul><li><b>Aucun nombre ne se divise par 0</b> : 54 : 0 n'existe pas.</li><li>0 divisé par n'importe quel nombre (non nul) donne 0 : 0 : 54 = 0.</li><li>Un nombre divisé par lui-même donne 1 : 54 : 54 = 1.</li><li>Un nombre divisé par 1 reste le même : 54 : 1 = 54.</li></ul>`,
+  k:{y:'tf',q:`On peut diviser un nombre par 0.`,a:false,x:`La division par 0 n'existe pas.`}},
+ {h:`Deux types de division`,b:`<div class="trio"><div><small>Division euclidienne</small><b>Avec des entiers qu'on ne peut pas couper</b></div><div><small>Division décimale</small><b>Avec des quantités qu'on peut partager finement</b></div><div><small>À l'école</small><b>L'euclidienne vient en premier</b></div></div><div class="key">32 ballons dans 6 sacs : 5 ballons par sac, il en reste 2 (on ne coupe pas un ballon).</div><div class="key">500 g de compote dans 8 pots : 500 : 8 = 62,5 g par pot.</div><p>« Euclidienne » vient d'Euclide, mathématicien grec du IIIe siècle avant notre ère.</p>`,
+  k:{y:'mcq',q:`On verse 500 g de compote dans 8 pots. Quel type de division ?`,c:['Décimale','Euclidienne'],x:`La compote se partage finement : 62,5 g par pot.`}},
+ {h:`La division euclidienne`,b:`<p>Elle se fait avec des nombres entiers, quand le résultat doit être entier. Le <b>reste</b> ne peut pas être partagé, et il est toujours <b>plus petit que le diviseur</b>.</p><div class="key">dividende = diviseur × quotient + reste<br>32 = 6 × 5 + 2</div><p>722 élèves, des classes de 24 : 722 = 24 × 30 + 2. On ne peut pas faire 30 classes d'exactement 24, mais 28 classes de 24 et 2 classes de 25.</p>`,
+  k:{y:'mcq',q:`Dans 32 = 6 × 5 + 2, quel est le reste ?`,c:['2','5','6','32'],x:`Le reste est ce qui est ajouté après le produit, et 2 < 6.`}},
+ {h:`Partition ou quotition ?`,b:`<p>Le même calcul peut avoir deux sens :</p><div class="key"><b>Quotition</b> (le nombre de parts) : 75 œufs en chocolat, des boîtes de 6. Combien de boîtes ? → 12 boîtes, il reste 3 œufs.</div><div class="key"><b>Partition</b> (la valeur d'une part) : 75 œufs pour 6 enfants. Combien chacun ? → 12 œufs chacun, il en reste 3.</div><p>Moyen mnémotechnique : on retrouve « <b>part</b> » dans partition, « <b>quantité</b> » dans quotition.</p>`,
+  k:{y:'mcq',q:`« Un fleuriste reçoit 72 roses. Combien de bouquets de 9 roses peut-il faire ? » On cherche…`,c:['le nombre de parts (quotition)','la valeur d\'une part (partition)'],x:`On connaît la taille d'une part (9 roses), on cherche combien de parts.`}},
+ {h:`La progression à l'école`,b:`<ol><li>Division euclidienne par un nombre à 1 chiffre (attention à la présentation du résultat).</li><li>Par un nombre à 2 chiffres ou plus, avec des zéros intercalés.</li><li>Division décimale d'un entier par un entier : quotient exact ou approché.</li><li>Division d'un décimal par un entier, puis par un décimal.</li></ol>`,
+  k:{y:'tf',q:`À l'école, on apprend la division décimale avant la division euclidienne.`,a:false,x:`On commence par l'euclidienne, qui n'utilise que des entiers.`}},
+ {h:`Avec votre enfant`,tip:true,b:`<ul><li>Faites partager pour de vrai : des bonbons entre frères et sœurs, des cartes entre joueurs. Que fait-on du reste ?</li><li>Demandez à chaque fois : « on cherche le nombre de parts, ou la taille d'une part ? ».</li><li>Révisez les tables à l'envers : « dans 56, combien de fois 7 ? ».</li></ul>`}
+ ],
+ quiz:[
+ {y:'in',q:`56 : 7 = ?`,a:['8'],x:`7 × 8 = 56.`},
+ {y:'in',q:`63 : 9 = ?`,a:['7'],x:`9 × 7 = 63.`},
+ {y:'in',q:`54 : 6 = ?`,a:['9'],x:`6 × 9 = 54.`},
+ {y:'in',q:`77 : 7 = ?`,a:['11'],x:`7 × 11 = 77.`},
+ {y:'in',q:`Complète : 8 × … = 72`,a:['9'],x:`72 : 8 = 9.`},
+ {y:'in',q:`Complète : 25 × … = 400`,a:['16'],x:`400 : 25 = 16.`},
+ {y:'mcq',q:`« 25 pirates se partagent à parts égales 975 pièces d'or. Combien chacun ? » On cherche…`,c:['la valeur d\'une part (partition)','le nombre de parts (quotition)'],x:`On connaît le nombre de parts (25), on cherche ce que reçoit chacun.`},
+ {y:'mcq',q:`« On range 300 œufs dans des boîtes de 6. Combien de boîtes ? » On cherche…`,c:['le nombre de parts (quotition)','la valeur d\'une part (partition)'],x:`On connaît la taille d'une boîte, on cherche combien de boîtes.`},
+ {y:'mcq',q:`« Dans un ruban de 378 cm, combien de morceaux de 12 cm ? » On cherche…`,c:['le nombre de parts (quotition)','la valeur d\'une part (partition)'],x:`La taille d'un morceau est connue.`},
+ {y:'mcq',q:`« 5 amis se partagent 75 billes. Combien chacun ? » On cherche…`,c:['la valeur d\'une part (partition)','le nombre de parts (quotition)'],x:`Le nombre de parts (5) est connu.`},
+ {y:'tf',q:`0 divisé par n'importe quel nombre non nul donne 0.`,a:true,x:`0 : 54 = 0.`},
+ {y:'tf',q:`Un nombre divisé par lui-même donne ce nombre.`,a:false,x:`Il donne 1 : 54 : 54 = 1.`},
+ {y:'mcq',q:`Le reste d'une division euclidienne est toujours…`,c:['plus petit que le diviseur','plus grand que le diviseur','égal à 0','plus petit que le quotient'],x:`Sinon, le diviseur « irait » encore une fois.`},
+ {y:'mcq',q:`On doit ranger 1 551 œufs dans des boîtes de 6. Combien faut-il de boîtes pour tout ranger ?`,c:['259','258','260','250'],x:`1 551 = 6 × 258 + 3 : 258 boîtes pleines, plus une pour les 3 œufs restants.`}
+ ]},
+
+{id:'N5',t:'La division euclidienne posée',s:'Poser, présenter, interpréter le reste',c:'#16b8c4',d:'#0f96a0',
+ lesson:[
+ {h:`La seule opération de gauche à droite`,b:`<div class="vis">${potence('658','4','164',['-4','  25',' -24','   18','  -16','    2'])}</div><p>Les quatre étapes :</p><ol><li>Chercher le <b>nombre de chiffres du quotient</b>.</li><li>Calculer le quotient.</li><li>Vérifier que le reste est plus petit que le diviseur.</li><li>Écrire correctement le résultat en ligne.</li></ol>`,
+  k:{y:'mcq',q:`745 : 6. Combien de chiffres aura le quotient ?`,c:['3','2','4','1'],x:`7 ≥ 6 : le quotient commence aux centaines, il a 3 chiffres.`}},
+ {h:`Combien de chiffres au quotient ?`,b:`<p>On compare le premier chiffre du dividende au diviseur.</p><div class="key">8 584 : 7 → 8 ≥ 7 : on commence aux milliers, <b>4 chiffres</b>.</div><div class="key">6 413 : 8 → 6 &lt; 8 : on prend 64 centaines, <b>3 chiffres</b>.</div><p>Avec un diviseur à 2 chiffres, on regarde les deux premiers chiffres : 782 : 15 → 78 ≥ 15, donc 2 chiffres.</p>`,
+  k:{y:'mcq',q:`6 413 : 8. Combien de chiffres aura le quotient ?`,c:['3','4','2','1'],x:`6 < 8 : on prend 64 centaines.`}},
+ {h:`Le calcul pas à pas`,b:`<p>658 : 4.</p><ol><li><b>Centaines</b> : dans 6, combien de fois 4 ? 1 fois. 6 − 4 = 2.</li><li><b>Dizaines</b> : on abaisse le 5 → 25. Dans 25, combien de fois 4 ? 6 fois (24). 25 − 24 = 1.</li><li><b>Unités</b> : on abaisse le 8 → 18. Dans 18, combien de fois 4 ? 4 fois (16). 18 − 16 = 2.</li></ol><div class="key">Quotient : 164 · Reste : 2 (et 2 &lt; 4)</div>`,
+  k:{y:'in',q:`Quel est le quotient de 658 par 4 ?`,a:['164'],x:`1 centaine, 6 dizaines, 4 unités.`}},
+ {h:`Bien présenter le résultat`,b:`<div class="key">dividende = diviseur × quotient + reste<br><b>658 = 4 × 164 + 2</b></div><ul><li>Le diviseur s'écrit <b>en premier</b>.</li><li>On écrit le résultat en ligne, car le reste en fait partie.</li><li>Le reste doit être plus petit que le diviseur.</li></ul>`,
+  k:{y:'mcq',q:`Comment écrire le résultat de la division euclidienne de 358 par 4 ?`,c:['358 = 4 × 89 + 2','358 = 89 × 4 + 2','358 : 4 = 89 + 2','358 = 4 × 88 + 6'],x:`Diviseur en premier, et 2 < 4.`}},
+ {h:`Égalité vraie ≠ division euclidienne`,b:`<p>658 = 4 × 163 + 6 est une égalité <b>vraie</b>… mais ce n'est pas le résultat de la division de 658 par 4, car 6 &gt; 4.</p><ul><li>67 = 20 × 3 + 7 : diviseur 20, reste 7 &lt; 20. Oui, c'est la division de 67 par 20.</li><li>67 = 3 × 20 + 7 : diviseur 3, reste 7 &gt; 3. Non ! La division de 67 par 3 donne 67 = 3 × 22 + 1.</li></ul>`,
+  k:{y:'tf',q:`119 = 13 × 8 + 15 est le résultat de la division euclidienne de 119 par 13.`,a:false,x:`Le reste 15 est plus grand que le diviseur 13. En fait 119 = 13 × 9 + 2.`}},
+ {h:`Par un nombre à deux chiffres`,b:`<div class="vis">${potence('378','25','15',['-25',' 128','-125','   3'])}</div><ol><li>37 ≥ 25 : 2 chiffres au quotient.</li><li>Dans 37, combien de fois 25 ? 1 fois. 37 − 25 = 12.</li><li>On abaisse le 8 → 128. Dans 128, combien de fois 25 ? 5 fois (125). Il reste 3.</li></ol><div class="key">378 = 25 × 15 + 3</div><p>Astuce : écrire la table du diviseur sur le côté (25, 50, 75, 100, 125…).</p>`,
+  k:{y:'in',q:`Quel est le reste de 378 : 25 ?`,a:['3'],x:`378 = 25 × 15 + 3.`}},
+ {h:`Arrondir au-dessus ou en dessous ?`,b:`<p>Quand il y a un reste, c'est la <b>situation</b> qui décide :</p><div class="key">64 enfants, 6 par table : 64 = 6 × 10 + 4. Il faut <b>11 tables</b> (par excès : les 4 derniers doivent s'asseoir).</div><div class="key">174 œufs en boîtes de 12 : 174 = 12 × 14 + 6. On remplit <b>14 boîtes</b> (par défaut), il reste 6 œufs.</div>`,
+  k:{y:'mcq',q:`45 personnes, des voitures de 4 places. Combien de voitures faut-il ?`,c:['12','11','10','13'],x:`45 = 4 × 11 + 1 : la dernière personne a besoin d'une 12e voiture.`}},
+ {h:`Avec votre enfant`,tip:true,b:`<ul><li>Faites dire à voix haute : « dans 25, combien de fois 4 ? ».</li><li>Vérifiez toujours en recalculant diviseur × quotient + reste.</li><li>Dans un problème, demandez si l'on garde le reste, si l'on ajoute 1, ou si on l'ignore.</li></ul>`}
+ ],
+ quiz:[
+ {y:'in',q:`Quel est le quotient de 8 271 par 6 ?`,a:['1378'],x:`8 271 = 6 × 1 378 + 3.`},
+ {y:'in',q:`Complète : 8 271 = 6 × 1 378 + …`,a:['3'],x:`6 × 1 378 = 8 268.`},
+ {y:'in',q:`Quel est le quotient de 7 579 par 8 ?`,a:['947'],x:`7 579 = 8 × 947 + 3.`},
+ {y:'in',q:`Quel est le reste de 3 683 : 3 ?`,a:['2'],x:`3 683 = 3 × 1 227 + 2.`},
+ {y:'mcq',q:`Résultat de la division euclidienne de 4 526 par 13 :`,c:['4 526 = 13 × 348 + 2','4 526 = 348 × 13 + 2','4 526 = 13 × 347 + 15','4 526 : 13 = 348,2'],x:`Diviseur en premier, reste 2 < 13.`},
+ {y:'mcq',q:`1 205 : 25. Combien de chiffres aura le quotient ?`,c:['2','3','4','1'],x:`12 < 25 : on prend 120 dizaines. Quotient : 48.`},
+ {y:'mcq',q:`782 : 15. Combien de chiffres aura le quotient ?`,c:['2','3','1','4'],x:`78 ≥ 15 : 2 chiffres. Quotient : 52.`},
+ {y:'tf',q:`67 = 3 × 20 + 7 est le résultat de la division euclidienne de 67 par 3.`,a:false,x:`7 > 3. La bonne écriture est 67 = 3 × 22 + 1.`},
+ {y:'mcq',q:`23 = 8 × 2 + 7 est le résultat d'une division euclidienne. Quel est le diviseur ?`,c:['8','2','7','23'],x:`Le reste 7 doit être plus petit que le diviseur : c'est 8.`},
+ {y:'mcq',q:`Sachant que 119 = 13 × 8 + 15, quel est le résultat de la division euclidienne de 119 par 8 ?`,c:['119 = 8 × 14 + 7','119 = 8 × 13 + 15','119 = 8 × 12 + 23','119 = 8 × 15 − 1'],x:`15 = 8 + 7, donc 119 = 8 × 13 + 8 + 7 = 8 × 14 + 7.`},
+ {y:'in',q:`64 enfants, 6 par table. Combien de tables faut-il ?`,a:['11'],x:`64 = 6 × 10 + 4 : une 11e table pour les 4 derniers.`},
+ {y:'in',q:`174 œufs, des boîtes de 12. Combien de boîtes pleines ?`,a:['14'],x:`174 = 12 × 14 + 6.`},
+ {y:'in',q:`Quel est le quotient de 975 par 25 ?`,a:['39'],x:`25 × 39 = 975, reste 0.`}
+ ]},
+
+{id:'N6',t:'La division décimale',s:'Quotient exact ou approché, par 10, par un décimal',c:'#8b5cf6',d:'#6d3fd6',
+ lesson:[
+ {h:`Quotient exact ou approché`,b:`<p>La division décimale donne le quotient <b>exact</b>, ou une valeur <b>approchée</b> quand la division ne s'arrête pas.</p><div class="key">750 g de confiture dans 6 pots : 750 : 6 = <b>125 g</b> (exact, signe =)</div><div class="key">25 m de tissu en 3 parts : 25 : 3 = 8,333… ≈ <b>8,33 m</b> (approché, signe ≈)</div><p>Par défaut 8,33, par excès 8,34 : l'arrondi au centième est 8,33.</p>`,
+  k:{y:'mcq',q:`25 : 3 = 8,333… Comment écrire le résultat au centième ?`,c:['25 : 3 ≈ 8,33','25 : 3 = 8,33'],x:`La division ne s'arrête pas : on écrit ≈.`}},
+ {h:`Diviser un décimal par un entier`,b:`<div class="vis">${potence('65,80','4','16,45',['-4',' 25','-24','  1 8',' -1 6','    20','   -20','     0'])}</div><ul><li>On calcule la partie entière (16) comme d'habitude.</li><li>Quand on abaisse le chiffre des <b>dixièmes</b>, on place la <b>virgule au quotient</b>.</li><li>S'il n'y a plus de chiffres, on ajoute des zéros (65,8 = 65,80) jusqu'à un reste nul.</li></ul><div class="key">65,8 : 4 = 16,45</div>`,
+  k:{y:'in',q:`Calcule : 65,8 : 4`,a:['16,45'],x:`On place la virgule en abaissant les dixièmes.`}},
+ {h:`Attention aux zéros du quotient`,b:`<div class="vis">${potence('423,5','7','60,5',['-42','  03','   3 5','  -3 5','     0'])}</div><p>Après 42 − 42 = 0, on abaisse le 3 : dans 3, combien de fois 7 ? <b>0 fois</b>. On écrit 0 au quotient : c'est l'oubli le plus fréquent !</p><div class="key">423,5 : 7 = 60,5</div>`,
+  k:{y:'in',q:`Calcule : 423,5 : 7`,a:['60,5'],x:`Sans le 0, on trouverait 6,5 : l'ordre de grandeur (420 : 7 = 60) montre l'erreur.`}},
+ {h:`Donner une valeur arrondie`,b:`<p>Pour arrondir au dixième, on calcule <b>un chiffre de plus</b> (les centièmes), puis on applique la règle de l'arrondi.</p><div class="key">20 : 3 = 6,66… ≈ <b>6,7</b> (au dixième)</div><div class="key">693,8 : 28 = 24,778… ≈ <b>24,78</b> (au centième)</div><p>La consigne doit être claire : « donner le quotient exact » ou « une valeur arrondie au centième ».</p>`,
+  k:{y:'in',q:`Donne 20 : 3 arrondi au dixième.`,a:['6,7'],x:`6,66… : le chiffre des centièmes est 6, on arrondit par excès.`}},
+ {h:`Diviser par 10, 100, 1 000`,b:`<p>Le résultat est 10, 100, 1 000 fois <b>plus petit</b> : on décale la virgule vers la <b>gauche</b>. C'est comme multiplier par 0,1 ; 0,01 ; 0,001.</p><div class="key">20,7 : 10 = 2,07<br>8,6 : 100 = 0,086<br>0,8 : 10 = 0,08</div>`,
+  k:{y:'in',q:`Calcule : 306,4 : 10`,a:['30,64'],x:`1 rang vers la gauche.`}},
+ {h:`Diviser par un nombre décimal`,b:`<p>On ne change pas un quotient si on multiplie le dividende et le diviseur <b>par le même nombre</b>. On rend donc le diviseur entier :</p><div class="key">3,25 : 2,5 = (3,25 × 10) : (2,5 × 10) = 32,5 : 25 = <b>1,3</b></div><p>En pratique : on barre la virgule du diviseur et on décale celle du dividende d'autant de rangs.</p>`,
+  k:{y:'mcq',q:`4,8 : 1,2 revient à calculer…`,c:['48 : 12','4,8 : 12','48 : 1,2','480 : 12'],x:`On multiplie les deux par 10. Résultat : 4.`}},
+ {h:`Diviser par 0,1 ; 0,01`,b:`<p>Diviser par 0,1 rend le nombre 10 fois <b>plus grand</b> : la virgule va vers la droite.</p><div class="key">12 : 0,1 = 120 : 1 = 120<br>36 : 0,01 = 3 600 : 1 = 3 600</div><div class="warn">Diviser ne donne pas toujours un résultat plus petit !</div>`,
+  k:{y:'in',q:`Calcule : 5 : 0,1`,a:['50'],x:`Diviser par 0,1, c'est multiplier par 10.`}},
+ {h:`Avec votre enfant`,tip:true,b:`<ul><li>Au restaurant, partagez l'addition : 87,60 € pour 4, combien chacun ?</li><li>Prix au kilo, prix à l'unité dans un lot : la division décimale est partout.</li><li>Ordre de grandeur avant, vérification après (quotient × diviseur = dividende).</li></ul>`}
+ ],
+ quiz:[
+ {y:'in',q:`Calcule : 1 580,1 : 46`,a:['34,35'],x:`46 × 34,35 = 1 580,1.`},
+ {y:'in',q:`Donne 104,2 : 28 arrondi au centième.`,a:['3,72'],x:`104,2 : 28 = 3,721…`},
+ {y:'in',q:`Donne 693,8 : 28 arrondi au centième.`,a:['24,78'],x:`24,778… : on arrondit par excès.`},
+ {y:'in',q:`Calcule : 750 : 6`,a:['125'],x:`6 × 125 = 750.`},
+ {y:'in',q:`Calcule : 10,6 : 10`,a:['1,06'],x:`1 rang vers la gauche.`},
+ {y:'in',q:`Calcule : 0,9 : 10`,a:['0,09'],x:`1 rang vers la gauche.`},
+ {y:'in',q:`Calcule : 6,5 : 100`,a:['0,065'],x:`2 rangs vers la gauche.`},
+ {y:'in',q:`Calcule : 76,5 : 1 000`,a:['0,0765'],x:`3 rangs vers la gauche.`},
+ {y:'in',q:`Calcule : 0,8 : 100`,a:['0,008'],x:`2 rangs vers la gauche.`},
+ {y:'mcq',q:`0,14 : … = 0,014`,c:['10','100','0,1','1 000'],x:`Le résultat est 10 fois plus petit.`},
+ {y:'in',q:`Complète : … : 100 = 0,26`,a:['26'],x:`0,26 × 100 = 26.`},
+ {y:'in',q:`Calcule : 3,25 : 2,5`,a:['1,3'],x:`32,5 : 25 = 1,3.`},
+ {y:'in',q:`Calcule : 36 : 0,01`,a:['3600'],x:`Diviser par 0,01, c'est multiplier par 100.`},
+ {y:'tf',q:`Diviser par 0,1 revient à multiplier par 10.`,a:true,x:`12 : 0,1 = 120.`}
+ ]}
+];
+const BOSS3={id:'B3',t:'Bilan de la période 3',s:'15 questions mélangées',c:'#ffb703',d:'#e09a00'};
+const SKILLS3=[
+ ['Addition et soustraction',['Connaître le vocabulaire : somme, différence, terme','Calculer astucieusement avec les compléments','Donner un ordre de grandeur','Poser une addition ou une soustraction de décimaux']],
+ ['Multiplication',['Comprendre le sens de la multiplication, connaître facteur et produit','Savoir ses tables à l\'endroit et à l\'envers','Multiplier par 10, 100, 1 000 et par 0,1 ; 0,01…','Poser une multiplication d\'entiers et de décimaux']],
+ ['Division',['Connaître dividende, diviseur, quotient, reste','Distinguer division euclidienne et décimale, partition et quotition','Poser une division euclidienne et écrire le résultat en ligne','Calculer un quotient décimal exact ou arrondi','Diviser par 10, 100, 1 000 et par un décimal']]
+];
+
 const PASS=.8;
 /* ---------- périodes ---------- */
 const P=[
  {k:'Période 1',t:'Notions de base : la structure des nombres',boss:BOSS,skills:SKILLS,sk:'sk',tip:'Tracez un tableau de numération sur un brouillon : c\'est le meilleur anti-erreur.'},
  {k:'Période 2',t:'Ordre et repérage',boss:BOSS2,skills:SKILLS2,sk:'p2sk',tip:'Soulignez le premier chiffre différent, et dessinez une droite graduée au brouillon dès qu\'il faut situer un nombre.'}
+,
+ {k:'Période 3',t:'Les quatre opérations',boss:BOSS3,skills:SKILLS3,sk:'p3sk',tip:'Cherchez un ordre de grandeur avant chaque calcul, et posez les opérations sur un brouillon quadrillé.'}
 ];
-L.forEach(l=>{if(l.p==null)l.p=0});L2.forEach(l=>{l.p=1;L.push(l)});
+L.forEach(l=>{if(l.p==null)l.p=0});L2.forEach(l=>{l.p=1;L.push(l)});L3.forEach(l=>{l.p=2;L.push(l)});
 
 /* ---------- état (sauvegardé dans ce navigateur) ---------- */
 const KEY='numeration-jeu-v1';
@@ -915,7 +1157,7 @@ function home(){
  (wr?'<button class="revise" data-a="review">'+I.redo+'<div>Réviser mes erreurs<span>'+wr+' question'+(wr>1?'s':'')+' à retravailler · +5 points par bonne réponse</span></div></button>':'')+
  secs+
  '<section class="how"><h3>Comment ça marche</h3><div class="steps">'+
- '<div><b>1. Le cours</b><span>Des fiches courtes, avec une question à presque chaque étape. Le bouton Écouter lit la fiche à voix haute.</span></div>'+
+ '<div><b>1. Le cours</b><span>Des fiches courtes, avec une question à presque chaque étape (+5 points par bonne réponse). Le bouton Écouter lit la fiche à voix haute.</span></div>'+
  '<div><b>2. L\'atelier</b><span>12 à 15 exercices. 80 % de bonnes réponses pour débloquer le niveau suivant.</span></div>'+
  '<div><b>3. Avec votre enfant</b><span>Chaque cours finit par des idées concrètes pour l\'aider à la maison.</span></div>'+
  '</div><button class="reset" data-a="reset">Recommencer le parcours à zéro</button></section></main>';
@@ -932,7 +1174,7 @@ function sheet(i){
   '<div class="row" style="align-items:flex-start">'+I.list+'<div><b>Conseils avant de commencer</b><span>Lisez bien chaque question. '+P[p].tip+'</span></div></div>'+
   '<div class="skills"><b style="font-weight:700">Je sais…</b> <span style="font-size:14px;color:var(--soft)">(cochez ce que vous maîtrisez)</span>'+P[p].skills.map(([g,list],gi)=>'<h3>'+esc(g)+'</h3>'+list.map((s,si)=>{const id=P[p].sk+gi+'-'+si;return '<label for="'+id+'"><input type="checkbox" id="'+id+'" data-a="skill" data-k="'+id+'"'+(S.skills[id]?' checked':'')+'>'+esc(s)+'</label>'}).join('')).join('')+'</div>'+
   '<button class="btn wide gold" data-a="quiz" data-i="'+i+'">Lancer le bilan</button>'}
- else{h+='<div class="row">'+I.book+'<div><b>Cours'+(o.cours?' ✓':'')+'</b><span>'+l.lesson.length+' fiches · +15 points</span></div><button class="btn sm'+(o.cours?' ghost':'')+'" data-a="lesson" data-i="'+i+'">'+(o.cours?'Revoir':'Commencer')+'</button></div>'+
+ else{h+='<div class="row">'+I.book+'<div><b>Cours'+(o.cours?' ✓':'')+'</b><span>'+l.lesson.length+' fiches · +5 points par bonne réponse, +15 à la fin</span></div><button class="btn sm'+(o.cours?' ghost':'')+'" data-a="lesson" data-i="'+i+'">'+(o.cours?'Revoir':'Commencer')+'</button></div>'+
   '<div class="row">'+I.pencil+'<div><b>Atelier</b><span>'+l.quiz.length+' exercices · 80 % pour réussir'+(o.best?' · Meilleur : '+Math.round(o.best*100)+' %':'')+'</span></div><button class="btn sm ok" data-a="quiz" data-i="'+i+'"'+(o.cours||S.admin?'':' disabled')+'>'+(o.best?'Refaire':'Go')+'</button></div>'+
   (o.cours||S.admin?'':'<p style="margin:0;font-size:15px">Faites d\'abord le cours : l\'atelier se débloque juste après.</p>')}
  $('#layer').innerHTML=h+'</div></div>';
@@ -941,7 +1183,7 @@ function sheet(i){
 const closeSheet=()=>{$('#layer').innerHTML=''};
 
 /* ---------- cours ---------- */
-function lesson(i){closeSheet();R={mode:'lesson',i,step:0};drawLesson()}
+function lesson(i){closeSheet();R={mode:'lesson',i,step:0,lg:0,first:!lv(L[i].id).cours};drawLesson()}
 function drawLesson(){
  try{speechSynthesis.cancel()}catch(e){}
  const l=L[R.i],c=l.lesson[R.step],n=l.lesson.length,k=c.k;R.pick=null;R.checked=false;R.cur=k;
@@ -1022,6 +1264,7 @@ function go(){
  if(R.mode==='lesson'){
   const l=L[R.i],c=l.lesson[R.step];
   if(c.k&&!R.checked){const ok=verdict(c.k);R.checked=true;mark(c.k,ok);
+   if(ok&&R.first){R.lg+=5;setTimeout(()=>{sfx('xp');addXp(5,$('#go'))},250)}
    $('#kf').innerHTML='<div class="check '+(ok?'right':'wrong')+'">'+(ok?'Bien vu !':'Pas tout à fait. Réponse : '+fq(answerText(c.k)))+'<p>'+fq(c.k.x)+'</p></div>';
    foot(R.step===l.lesson.length-1?'Terminer le cours':'Continuer',true,ok?'right':'wrong',ok?pick(['Bravo !','Bien vu !','Exact !']):'On retient ça',null);
    $('#kf').scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});return}
@@ -1055,7 +1298,7 @@ function result(o){
  $('#foot')?.remove();
  let h='<div class="play res">';
  if(o.lesson){
-  h+='<div class="hero">'+mascot('wow')+'</div><h1>Cours terminé !</h1><p>'+(o.first?'+15 points. ':'')+'Maintenant, place à l\'atelier : il faut 80 % de bonnes réponses pour débloquer la suite.</p>'+
+  h+='<div class="hero">'+mascot('wow')+'</div><h1>Cours terminé !</h1><p>'+(o.first?'+'+(15+(R.lg||0))+' points gagnés ('+(R.lg||0)+' pour les bonnes réponses, 15 pour le cours terminé). ':'')+'Maintenant, place à l\'atelier : il faut 80 % de bonnes réponses pour débloquer la suite.</p>'+
   '<div class="acts"><button class="btn ok wide" data-a="quiz" data-i="'+R.i+'">Commencer l\'atelier</button><button class="btn ghost wide" data-a="home">Retour au parcours</button></div>';
   sfx('win');confetti(50);
  }else{
