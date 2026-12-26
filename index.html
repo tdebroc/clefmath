@@ -158,6 +158,22 @@ main{max-width:760px;margin:0 auto;padding:0 16px 120px}
 .skills h3{font-size:16px;font-weight:800;margin:12px 0 6px}
 .skills label{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px;font-weight:700;cursor:pointer}
 .skills input{width:22px;height:22px;accent-color:var(--ok);flex:none}
+.skills .sk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px;font-weight:600;line-height:1.35}
+.skills .sk i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #c9cde0;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;color:#fff;margin-top:1px}
+.skills .sk.on i{background:var(--ok);border-color:var(--ok)}
+.skills .sk small{display:block;font-weight:500;color:var(--soft);font-size:13px}
+.consol{border-radius:16px;background:#fff8e6;border:1.5px solid #f3d27a;padding:14px 16px;margin:6px 0 14px;font-size:15px;line-height:1.45}
+.consol b{display:block;font-size:16px;margin-bottom:4px}
+.again{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:5px 11px;border-radius:999px;background:#fff1e6;color:#b4500f;font-size:13.5px;font-weight:700}
+.again svg{width:16px;height:16px;flex:none}
+.pp{margin-top:18px;display:grid;gap:12px}
+.pp>div{border-radius:16px;padding:14px 16px;background:var(--tint)}
+.pp>div.warnb{background:#fff4ee}
+.pp h3{font-size:15.5px;font-weight:700;margin:0 0 6px}
+.pp ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px;line-height:1.45}
+.week{text-align:left;border-radius:16px;background:var(--tint);padding:14px 16px;margin:0 0 16px;font-size:15px;line-height:1.45}
+.week b{display:block;margin-bottom:4px}
+.beltcard .unl{display:block;margin-top:4px;font-size:13px;color:var(--soft)}
 @keyframes fade{from{opacity:0}}
 @keyframes up{from{transform:translateY(80px);opacity:0}}
 
@@ -290,8 +306,8 @@ button.chip{border:0;cursor:pointer;font:inherit}
 .beltcard p{margin:0;font-size:14px;color:var(--soft)}
 .beltcard p b{color:var(--ink)}
 @media(max-width:480px){.beltcard>svg.belt{width:60px;height:38px}.beltcard h2{font-size:18px}}
-.tiles5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
-@media(max-width:640px){.tiles5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tiles5{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin-top:12px}
+
 .gt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:14px;border:1.5px solid var(--line);background:#fff;text-align:center;animation:rise .4s backwards;transition:transform .15s,border-color .15s}
 .gt:nth-child(2){animation-delay:.05s}.gt:nth-child(3){animation-delay:.1s}.gt:nth-child(4){animation-delay:.15s}.gt:nth-child(5){animation-delay:.2s}
 .gt:hover{transform:translateY(-2px);border-color:#b9c0ea}
@@ -585,7 +601,8 @@ const L=[
 {id:'L1',t:'Histoire du nombre',s:'Comment l\'humanité a appris à compter',c:'#4a5bd4',d:'#3846b0',
  lesson:[
  {h:`Pourquoi ce parcours ?`,b:`<p>Que ferions-nous sans les nombres ? Ils servent à <b>compter</b>, dénombrer, mesurer, ordonner, calculer… et même à jouer.</p><p>Beaucoup d'enfants peinent en maths plus tard non pas à cause des tables de multiplication, mais parce que le <b>sens du nombre</b> n'a pas été bien construit. C'est exactement ce que nous allons consolider ici.</p><div class="key">Le mot « mathématiques » prend un <b>s</b> : c'est un ensemble de disciplines. À l'école primaire on en travaille cinq : la <b>numération</b>, les <b>opérations</b>, les <b>grandeurs et mesures</b>, la <b>résolution de problèmes</b> et la <b>géométrie</b>.</div>`,
-  k:{y:'mcq',q:`Laquelle de ces disciplines n'est PAS travaillée à l'école primaire ?`,c:[`La trigonométrie`,`La numération`,`La géométrie`,`Les grandeurs et mesures`],x:`La trigonométrie arrive bien plus tard, au collège et au lycée.`}},
+   k:{y:'mcq',q:`Laquelle de ces disciplines n'est PAS travaillée à l'école primaire ?`,c:[`La trigonométrie`,`La numération`,`La géométrie`,`Les grandeurs et mesures`],x:`La trigonométrie arrive bien plus tard, au collège et au lycée.`}},
+ {h:`Votre rôle de parent`,tip:true,b:`<p>Pas besoin d'être « bon en maths » pour aider : votre rôle est d'encourager, de questionner et de rassurer.</p><ul><li><b>Des séances courtes</b> : 10 à 15 minutes, souvent, quand il est disponible.</li><li><b>Faites-le expliquer</b> : « Comment as-tu trouvé ? » Celui qui explique, c'est celui qui apprend.</li><li><b>Une erreur est une information</b>, pas une faute : « Intéressant, comment as-tu fait ? »</li><li><b>Ne faites pas à sa place</b> : laissez-le chercher, même lentement. Le silence fait partie de la réflexion.</li><li><b>Utilisez les mots de l'école</b> : chiffre, nombre, dizaine, dixième… Ce cours vous les donne.</li><li><b>Félicitez l'effort</b> plutôt que le « don » : « Tu as bien cherché » plutôt que « Tu es fort ».</li></ul><p>À la fin de chaque cours, vous trouverez les phrases qui l'aident et les pièges à surveiller.</p>`},
  {h:`Bien apprendre (et bien aider)`,b:`<p>Quelques principes simples, valables pour vous comme pour votre enfant :</p><ul><li><b>Concentration</b> pendant la leçon, puis on <b>relit le soir même</b>.</li><li>On repère ce qu'on n'a <b>pas bien compris</b>.</li><li>On <b>révise quelques jours après</b> : « qu'ai-je retenu ? ».</li><li>On <b>s'exerce</b> : en maths, il n'y a pas de secret.</li><li>Il ne suffit pas de comprendre : il faut savoir <b>l'expliquer clairement</b>.</li></ul><p>Qualités utiles pour enseigner les maths : la <b>méthode</b>, la <b>rigueur</b> dans la présentation, les <b>mots justes</b>, la <b>persévérance</b>, et transmettre « le plaisir de chercher et la joie de trouver ».</p>`,
   k:{y:'tf',q:`Pour bien retenir, il vaut mieux revoir la leçon quelques jours plus tard plutôt qu'une seule fois.`,a:true,x:`C'est la répétition espacée : on retient beaucoup mieux en revenant sur une notion à quelques jours d'intervalle.`}},
  {h:`À la préhistoire : des entailles`,b:`<div class="vis">${tally(13)}</div><p>Il y a des dizaines de milliers d'années, pour compter leurs prises de chasse ou leur bétail, les humains faisaient des <b>entailles</b> dans un morceau de bois ou d'os, ou des marques sur la roche.</p><p>Une entaille = un objet. C'est la toute première idée du nombre : faire correspondre <b>un signe à chaque objet</b>.</p>`,
@@ -1203,6 +1220,26 @@ const SKILLS3=[
  ['Division',['Connaître dividende, diviseur, quotient, reste','Distinguer division euclidienne et décimale, partition et quotition','Poser une division euclidienne et écrire le résultat en ligne','Calculer un quotient décimal exact ou arrondi','Diviser par 10, 100, 1 000 et par un décimal']]
 ];
 
+
+/* ---------- conseils aux parents, par niveau ---------- */
+const PP={
+L1:{d:['« Comment as-tu fait pour trouver ? » : faites expliquer la méthode avant de juger le résultat.','« Pourquoi crois-tu qu\'on compte par paquets de 10 ? » (indice : nos dix doigts).'],p:['Confondre chiffre et nombre : il n\'y a que 10 chiffres, mais une infinité de nombres.','Écrire les chiffres romains comme nos nombres : ils n\'ont ni zéro ni valeur de position.']},
+L2:{d:['« Lis-le-moi par tranches de trois chiffres, en partant de la droite. »','« Combien de centaines en tout dans 4 528 ? » (45, et pas seulement 5).'],p:['Oublier les zéros : « six cent mille quatre-vingt-trois » écrit 6 083 au lieu de 600 083.','Confondre le chiffre des centaines (5 dans 4 528) et le nombre de centaines (45).']},
+L3:{d:['« Les parts sont-elles bien égales ? » : sans parts égales, pas de fraction.','« En combien de parts a-t-on partagé ? Combien en prend-on ? »'],p:['Croire que 1/8 est plus grand que 1/4 parce que 8 est plus grand que 4.','Compter des parts de tailles différentes comme une fraction.']},
+L4:{d:['« Combien de centimes dans un euro ? Alors un centime, c\'est quelle fraction de l\'euro ? »','« Dix dixièmes, ça fait combien ? Et dix centièmes ? »'],p:['Confondre dixième et dizaine : les mots se ressemblent, les valeurs non.','Écrire 7/100 sous la forme 0,7 au lieu de 0,07.']},
+L5:{d:['« Quel est le chiffre des dixièmes ? Et celui des centièmes ? »','« Lis-le avec les unités : 3 unités et 25 centièmes. »'],p:['Penser que 3,25 est plus grand que 3,5 parce que 25 est plus grand que 5.','Oublier le zéro des dixièmes dans 0,07.']},
+M1:{d:['« Où est le premier chiffre qui change ? Souligne-le. »','« La pointe du signe montre le plus petit nombre. »'],p:['Croire qu\'un nombre décimal avec plus de chiffres est plus grand (3,25 et 3,5).','Comparer 2 m et 150 cm sans les mettre dans la même unité.']},
+M2:{d:['« Quel nombre vient juste avant ? Et juste après ? »','« Peux-tu en trouver un autre entre les deux ? Et encore un autre ? »'],p:['Croire qu\'il n\'y a aucun nombre entre 5,6 et 5,7.','Inverser croissant et décroissant : croissant, c\'est du plus petit au plus grand, comme un enfant qui grandit.']},
+M3:{d:['« Ton nombre est plus près de quoi ? » : dessinez la droite et le milieu.','« À quel rang arrondit-on ? Regarde seulement le chiffre juste à droite. »'],p:['Regarder le mauvais chiffre pour décider d\'arrondir.','Arrondir en cascade : 4,46 devient 4,5 puis 5, alors que l\'arrondi à l\'unité est 4.']},
+M4:{d:['« Combien de fois le dénominateur rentre-t-il dans le numérateur ? »','« Ta fraction est-elle plus grande ou plus petite que 1 ? »'],p:['Avec le même numérateur, croire que 3/8 est plus grand que 3/4.','Oublier le reste en décomposant : 17/5, c\'est 3 + 2/5.']},
+M5:{d:['« Qu\'as-tu fait au numérateur ? Fais la même chose au dénominateur. »','« Combien de parts entre 0 et 1 sur ta droite ? »'],p:['Ajouter au lieu de multiplier : 1/2 n\'est pas égal à 2/3.','Compter les traits au lieu des intervalles sur une droite graduée.']},
+N1:{d:['« Environ combien ça va faire ? » : un ordre de grandeur avant de calculer.','« Comment peux-tu vérifier ? » : une soustraction se vérifie par une addition.'],p:['Mal aligner les virgules quand on pose l\'opération.','Oublier une retenue, surtout quand il y en a plusieurs de suite.']},
+N2:{d:['« Tu connais 6 × 7 ? Et 7 × 6 ? » : l\'ordre ne change rien.','« Quel calcul plus facile te rapproche du résultat ? » (6 × 7 = 6 × 5 + 6 × 2).'],p:['Croire que multiplier par 10, c\'est « ajouter un zéro » : 2,5 × 10 = 25, pas 2,50.','Confondre 4 × 3 et 4 + 3 en calcul mental.']},
+N3:{d:['« Combien de chiffres après la virgule en tout dans les deux facteurs ? »','« Ton résultat est-il proche de ton ordre de grandeur ? »'],p:['Oublier de décaler la deuxième ligne d\'un rang (le zéro des dizaines).','Aligner les virgules comme dans une addition.']},
+N4:{d:['« On cherche le nombre de parts, ou la taille d\'une part ? »','« Que fait-on du reste dans cette histoire ? »'],p:['Garder un reste plus grand que le diviseur.','Diviser dans le mauvais sens : 4 : 20 au lieu de 20 : 4.']},
+N5:{d:['« Dans 25, combien de fois 4 ? »','« Ton reste est-il bien plus petit que le diviseur ? »'],p:['Oublier un zéro au quotient : 612 : 6 = 102, pas 12.','Ne pas vérifier avec diviseur × quotient + reste = dividende.']},
+N6:{d:['« Où place-t-on la virgule au quotient ? »','« Combien de chiffres après la virgule veut-on ? »'],p:['Croire qu\'une division donne toujours un résultat plus petit : 6 : 0,5 = 12.','Oublier de rendre le diviseur entier avant de poser la division.']}};
+const ppHtml=l=>{const x=PP[l.id];return x?'<div class="pp"><div><h3>Les phrases qui aident</h3><ul>'+x.d.map(t=>'<li>'+t+'</li>').join('')+'</ul></div><div class="warnb"><h3>Les pièges à surveiller</h3><ul>'+x.p.map(t=>'<li>'+t+'</li>').join('')+'</ul></div></div>':''};
 const PASS=.8;
 /* ---------- périodes ---------- */
 const P=[
@@ -1248,10 +1285,10 @@ function confetti(n){
 
 /* ---------- ceintures ---------- */
 const BELTS=[
- {n:'Blanche',t:'Premier pas',p:0,c:'#ffffff',k:'#b8bfd6',u:'Le parcours et le défi du jour'},
- {n:'Jaune',t:'Apprenti compteur',p:150,c:'#ffd43b',k:'#d9a400',u:'Le défi de la ceinture jaune au dojo'},
- {n:'Orange',t:'Explorateur des nombres',p:450,c:'#ff922b',k:'#d9480f',u:'Le défi orange : décimaux, arrondis, × 10'},
- {n:'Verte',t:'Dompteur de fractions',p:900,c:'#40c057',k:'#2b8a3e',u:'Le défi vert : fractions et droites graduées'},
+ {n:'Blanche',t:'Premier pas',p:0,c:'#ffffff',k:'#b8bfd6',u:'Le parcours : cours, ateliers et bilans'},
+ {n:'Jaune',t:'Apprenti compteur',p:150,c:'#ffd43b',k:'#d9a400',u:'Le défi du jour et le dojo'},
+ {n:'Orange',t:'Explorateur des nombres',p:450,c:'#ff922b',k:'#d9480f',u:'Le coffre aux curiosités et les trophées'},
+ {n:'Verte',t:'Dompteur de fractions',p:900,c:'#40c057',k:'#2b8a3e',u:'Les bilans corsé et expert'},
  {n:'Bleue',t:'Stratège du calcul',p:1600,c:'#339af0',k:'#1864ab',u:'Le défi bleu : opérations posées'},
  {n:'Marron',t:'Expert de la virgule',p:2500,c:'#a0522d',k:'#6b3415',u:'Le défi marron : divisions décimales'},
  {n:'Noire',t:'Maître des nombres',p:3600,c:'#25262b',k:'#868e96',u:'Le défi noir et le mode Chrono'}
@@ -1264,7 +1301,9 @@ const beltInfo=x=>{const i=beltIdx(x),b=BELTS[i];
  const dan=Math.floor((x-b.p)/DAN);return{i,b,dan,from:b.p+dan*DAN,to:b.p+(dan+1)*DAN,next:'le '+danTxt(dan+1)}};
 const beltName=bi=>'Ceinture '+bi.b.n.toLowerCase()+(bi.dan?' · '+danTxt(bi.dan):'');
 const beltSvg=(b,cls)=>'<svg class="belt'+(cls?' '+cls:'')+'" viewBox="0 0 64 40" aria-hidden="true"><rect x="3" y="12" width="58" height="11" rx="3" fill="'+b.c+'" stroke="'+b.k+'" stroke-width="2"/><path d="M27 21l-8 16h8l5-10 5 10h8l-8-16z" fill="'+b.c+'" stroke="'+b.k+'" stroke-width="2" stroke-linejoin="round"/><rect x="25" y="8" width="14" height="19" rx="4" fill="'+b.c+'" stroke="'+b.k+'" stroke-width="2"/></svg>';
-const chronoOpen=()=>S.admin||beltIdx(S.xp)>=6;
+const FEAT={daily:1,dojo:1,chest:2,badges:2,bx:3,chrono:6};
+const feat=f=>S.admin||beltIdx(S.xp)>=FEAT[f];
+const chronoOpen=()=>feat('chrono');
 
 /* ---------- trophées ---------- */
 const BADGES=[
@@ -1288,7 +1327,8 @@ const BADGES=[
 ];
 const medal=(b,on)=>'<svg class="medal" viewBox="0 0 48 56" aria-hidden="true"><path d="M14 2h8l4 14h-8zM34 2h-8l-4 14h8z" fill="'+(on?'#4a5bd4':'#d5d9e6')+'"/><circle cx="24" cy="34" r="18" fill="'+(on?'#ffc531':'#eceef4')+'" stroke="'+(on?'#e09a00':'#d5d9e6')+'" stroke-width="3"/><text x="24" y="'+(b.g.length>2?39:40)+'" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="'+(b.g.length>2?12:16)+'" fill="'+(on?'#7a4d00':'#aeb3c7')+'">'+esc(b.g)+'</text></svg>';
 function toast(html){if(calm()){}const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.innerHTML=html;document.body.append(t);setTimeout(()=>t.remove(),3500)}
-function checkBadges(){const nw=BADGES.filter(b=>!S.badges[b.id]&&b.ok());if(!nw.length)return;nw.forEach(b=>S.badges[b.id]=day());save();
+function checkBadges(){if(!feat('badges'))return;const nw=BADGES.filter(b=>!S.badges[b.id]&&b.ok());if(!nw.length)return;nw.forEach(b=>S.badges[b.id]=day());save();
+ if(nw.length>2){setTimeout(()=>{sfx('star',2);toast(medal(nw[0],true)+'<div><small>Trophées débloqués</small><b>'+nw.length+' trophées vous attendent</b></div>')},400);return}
  nw.forEach((b,i)=>setTimeout(()=>{sfx('star',2);toast(medal(b,true)+'<div><small>Trophée débloqué</small><b>'+esc(b.t)+'</b></div>')},400+i*1200))}
 
 /* ---------- coffre aux curiosités ---------- */
@@ -1391,6 +1431,19 @@ GEN.push(
 const PG=[[2,9,10,17,21,26],[3,4,6,8,9,10,11,17,18],[0,1,5,7,12,13,14,15,16,19,20,22,23,24,25,27,28]],PGMIN=[3,3,4];
 const BX={2:{n:'Corsé',d:'Plus exigeant que le bilan',q:'15 exercices plus exigeants',bonus:30},3:{n:'Expert',d:'Les exercices les plus difficiles de la période, nouveaux à chaque essai',q:'12 exercices',bonus:60}};
 const isBx=i=>/^b\dx[23]$/.test(String(i));
+const isCons=i=>/^c\d$/.test(String(i));
+// exercices de l'atelier déjà réussis au moins une fois (une notion est acquise à 100 %)
+const okOf=l=>{const o=lv(l.id);if(!o.ok)o.ok=o.best>=1?l.quiz.map((q,j)=>j):o.best>0?l.quiz.map((q,j)=>j).filter(j=>!S.wrong.includes(qid(l,j))):[];return o.ok};
+const mast=l=>okOf(l).length/l.quiz.length;
+const markOk=id=>{const[a,b]=String(id).split(':');const l=L.find(x=>x.id===a);if(!l)return;const o=okOf(l);if(!o.includes(+b))o.push(+b)};
+const missing=p=>inP(p).flatMap(l=>l.quiz.map((q,j)=>j).filter(j=>!okOf(l).includes(j)).map(j=>qid(l,j)));
+// notions du bilan → ateliers qui les travaillent
+const SKMAP=[
+ [[['L1','L2'],'L2','L2','L2','L2','L2'],['L3','L3','L3','L3','L3'],['L4','L4','L5','L5']],
+ [['M1','M1','M2','M2','M2','M1'],['M3','M3'],['M4','M4','M5','M5']],
+ [['N1','N1','N1','N1'],['N2','N2',['N2','N3'],'N3'],['N4','N4','N5','N6','N6']]];
+const skLv=(p,gi,si)=>[].concat(SKMAP[p][gi][si]).map(id=>L.find(l=>l.id===id));
+const skDone=(p,gi,si)=>skLv(p,gi,si).every(l=>mast(l)>=1);
 // textes des questions d'atelier et de cours : un bilan ne les reprend jamais
 let AT=null;const seenAt=()=>AT||(AT=new Set(L.flatMap(l=>l.quiz.map(q=>q.q).concat(l.lesson.filter(c=>c.k).map(c=>c.k.q)))));
 const PGi=p=>[...PG[p],...GEN.map((g,k)=>g.p&&g.p.includes(p)?k:-1).filter(k=>k>=0)];
@@ -1401,13 +1454,14 @@ function genSet(d,n){const out=[];let last=null,g0=0;while(out.length<n&&g0++<30
 /* ---------- accueil : ceinture et jeux ---------- */
 function gamiHtml(){
  const bi=beltInfo(S.xp),p=Math.min(1,(S.xp-bi.from)/(bi.to-bi.from)),need=bi.to-S.xp,k=beltIdx(S.xp),dk=Math.min(k,6),nb=BADGES.filter(b=>S.badges[b.id]).length,done=S.daily===day();
- return '<button class="beltcard" data-a="belts" style="--bc:'+(bi.b.n==='Blanche'?'#4a5bd4':bi.b.c)+'">'+beltSvg(bi.b)+'<div class="in"><small>Ma ceinture</small><h2>'+beltName(bi)+'</h2><em>« '+esc(bi.b.t)+' »</em><div class="pbar"><i data-w="'+p+'" style="width:0"></i></div><p><b>'+Math.round(p*100)+' %</b> · encore <b>'+need+' points</b> pour '+bi.next+'</p></div></button>'+
- '<div class="tiles5">'+
- '<button class="gt'+(done?'':' hot')+'" data-a="daily">'+I.gDaily+'<b>Défi du jour</b><span>'+(done?'Relevé ✓ · à demain':'5 questions · +20 pts')+'</span></button>'+
- '<button class="gt'+(k>=1||S.admin?'':' off')+'" data-a="dojo">'+I.gDojo+'<b>Dojo</b><span>'+(k>=1||S.admin?'Défi ceinture '+BELTS[Math.max(1,dk)].n.toLowerCase():'Dès la ceinture jaune')+'</span></button>'+
- '<button class="gt'+(chronoOpen()?'':' off')+'" data-a="chrono">'+I.gChrono+'<b>Chrono</b><span>'+(chronoOpen()?(S.chrono?'Record : '+S.chrono:'60 secondes'):'Ceinture noire')+'</span></button>'+
- '<button class="gt'+(S.keys?' hot':'')+'" data-a="chest">'+I.gChest+'<b>Coffre</b><span>'+S.keys+' clé'+(S.keys>1?'s':'')+' · '+S.cards.length+'/'+CARDS.length+'</span></button>'+
- '<button class="gt" data-a="badges">'+I.gMedal+'<b>Trophées</b><span>'+nb+'/'+BADGES.length+'</span></button></div>';
+ return '<button class="beltcard" data-a="belts" style="--bc:'+(bi.b.n==='Blanche'?'#4a5bd4':bi.b.c)+'">'+beltSvg(bi.b)+'<div class="in"><small>Ma ceinture</small><h2>'+beltName(bi)+'</h2><em>« '+esc(bi.b.t)+' »</em><div class="pbar"><i data-w="'+p+'" style="width:0"></i></div><p><b>'+Math.round(p*100)+' %</b> · encore <b>'+need+' points</b> pour '+bi.next+(k<6?'<span class="unl">À la clé : '+esc(BELTS[k+1].u).toLowerCase()+'</span>':'')+'</p></div></button>'+
+ (()=>{const t=[];
+ if(feat('daily'))t.push('<button class="gt'+(done?'':' hot')+'" data-a="daily">'+I.gDaily+'<b>Défi du jour</b><span>'+(done?'Relevé ✓ · à demain':'5 questions · +20 pts')+'</span></button>');
+ if(feat('dojo'))t.push('<button class="gt" data-a="dojo">'+I.gDojo+'<b>Dojo</b><span>Défi ceinture '+BELTS[Math.max(1,dk)].n.toLowerCase()+'</span></button>');
+ if(feat('chrono'))t.push('<button class="gt" data-a="chrono">'+I.gChrono+'<b>Chrono</b><span>'+(S.chrono?'Record : '+S.chrono:'60 secondes')+'</span></button>');
+ if(feat('chest'))t.push('<button class="gt'+(S.keys?' hot':'')+'" data-a="chest">'+I.gChest+'<b>Coffre</b><span>'+S.keys+' clé'+(S.keys>1?'s':'')+' · '+S.cards.length+'/'+CARDS.length+'</span></button>');
+ if(feat('badges'))t.push('<button class="gt" data-a="badges">'+I.gMedal+'<b>Trophées</b><span>'+nb+'/'+BADGES.length+'</span></button>');
+ return t.length?'<div class="tiles5">'+t.join('')+'</div>':''})();
 }
 const sheetWrap=(label,inner)=>'<div class="veil" data-a="close"><div class="sheet" role="dialog" aria-modal="true" aria-label="'+esc(label)+'">'+inner+'</div></div>';
 function beltsSheet(){
@@ -1511,14 +1565,14 @@ function drawTop(prevXp){
 }
 
 /* ---------- accueil : le parcours ---------- */
-const tips=['Un peu chaque jour vaut mieux que beaucoup une fois.','Vous vous trompez ? Tant mieux : les erreurs reviennent en révision, c\'est comme ça qu\'on apprend.','Chaque niveau : un cours en fiches, puis un atelier à réussir à 80 %.','Faites les exercices avec un brouillon : votre enfant fera pareil.'];
+const tips=['Ce soir, demandez-lui : « Comment as-tu trouvé ? » Celui qui explique, c\'est celui qui apprend.','Une erreur est une information : « Intéressant ! Comment as-tu fait ? »','Félicitez l\'effort plutôt que le résultat : « Tu as bien cherché ! »','10 minutes souvent valent mieux qu\'une heure le dimanche.','Un peu chaque jour vaut mieux que beaucoup une fois.','Vous vous trompez ? Tant mieux : les erreurs reviennent en révision, c\'est comme ça qu\'on apprend.','Chaque niveau : un cours en fiches, puis un atelier à réussir à 80 %.','Faites les exercices avec un brouillon : votre enfant fera pareil.'];
 let R=null;
 function hello(cur){
  const all=L.length+P.length,done=L.filter(l=>passed(l.id)).length+P.filter(p=>passed(p.boss.id)).length;
  if(!done)return 'Bienvenue ! On commence par l\'histoire des nombres : c\'est la base de tout.';
  if(done===all)return 'Tout le parcours est validé. Bravo, quelle régularité !';
  const bp=P.findIndex((p,k)=>!S.admin&&bossOpen(k)&&!passed(p.boss.id));
- if(bp>=0)return 'Le bilan de la '+P[bp].k.toLowerCase()+' vous attend : 15 questions, 80 % pour la valider.';
+ if(bp>=0){const m=missing(bp).length;return m?'Avant le bilan de la '+P[bp].k.toLowerCase()+' : '+m+' exercice'+(m>1?'s':'')+' à réussir pour cocher toutes les notions.':'Le bilan de la '+P[bp].k.toLowerCase()+' vous attend : 15 questions, 80 % pour la valider.'}
  return (cur>=0?'Prochaine étape : « '+L[cur].t+' ». ':'')+tips[done%tips.length];
 }
 function home(){
@@ -1546,7 +1600,7 @@ function home(){
  '<section class="how"><h3>Comment ça marche</h3><div class="steps">'+
  '<div><b>1. Le cours</b><span>Des fiches courtes, avec une question à presque chaque étape (+5 points par bonne réponse). Le bouton Écouter lit la fiche à voix haute.</span></div>'+
  '<div><b>2. L\'atelier</b><span>12 à 15 exercices. 80 % de bonnes réponses pour débloquer le niveau suivant.</span></div>'+
- '<div><b>3. Avec votre enfant</b><span>Chaque cours finit par des idées concrètes pour l\'aider à la maison.</span></div>'+
+ '<div><b>3. Avec votre enfant</b><span>Chaque cours se termine par les phrases qui l\'aident, les pièges à surveiller et des idées de jeux pour la maison.</span></div>'+
  '</div><button class="reset" data-a="reset">Recommencer le parcours à zéro</button><div class="foot-links">'+(isStandalone()?'':'<button data-a="install">Installer l\'appli</button>')+'<button data-a="legal">Mentions légales</button></div></section></main>';
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.unit .pbar i,.beltcard .pbar i').forEach(b=>b.style.width=(+b.dataset.w*100)+'%')));
  if(nu!=null){S.unlock=null;save();setTimeout(()=>sfx('unlock'),700);setTimeout(()=>{const x=document.querySelector('.lvl.new');x&&x.scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'})},300)}
@@ -1560,10 +1614,11 @@ function sheet(i){
  if(!open)h+='<div class="row"><span style="color:#b4b9cc;display:flex">'+I.lock+'</span><div><b>Niveau verrouillé</b><span>'+(boss?'Réussissez les '+inP(p).length+' ateliers de la période à 80 % pour le débloquer.':num===1?'Validez le bilan de la '+P[p-1].k.toLowerCase()+' pour ouvrir cette période.':'Réussissez l\'atelier précédent à 80 % pour le débloquer.')+'</span></div></div><button class="btn wide ghost" data-a="close">D\'accord</button>';
  else if(boss){h+='<div class="row">'+I.pencil+'<div><b>Le bilan</b><span>15 questions nouvelles sur les thèmes de la période, différentes de celles des ateliers, avec des nombres qui changent à chaque essai. 80 % pour la valider.'+(o.best?' Meilleur score : '+Math.round(o.best*100)+' %':'')+'</span></div></div>'+
   '<div class="row" style="align-items:flex-start">'+I.list+'<div><b>Conseils avant de commencer</b><span>Lisez bien chaque question. '+P[p].tip+'</span></div></div>'+
-  '<div class="skills"><b style="font-weight:700">Je sais…</b> <span style="font-size:14px;color:var(--soft)">(cochez ce que vous maîtrisez)</span>'+P[p].skills.map(([g,list],gi)=>'<h3>'+esc(g)+'</h3>'+list.map((s,si)=>{const id=P[p].sk+gi+'-'+si;return '<label for="'+id+'"><input type="checkbox" id="'+id+'" data-a="skill" data-k="'+id+'"'+(S.skills[id]?' checked':'')+'>'+esc(s)+'</label>'}).join('')).join('')+'</div>'+
-  '<button class="btn wide gold" data-a="quiz" data-i="'+i+'">Lancer le bilan</button>'+
-  '<h3 style="font-size:16px;font-weight:700;margin:18px 0 8px">Envie de plus dur ? Choisissez le niveau</h3>'+
-  [2,3].map(k=>{const id='b'+p+'x'+k,b=S.bx[id]||0;return '<div class="row">'+beltSvg(BELTS[k===2?4:6])+'<div><b>Niveau '+k+' · '+BX[k].n+'</b><span>'+BX[k].q+'. '+BX[k].d+'. +'+BX[k].bonus+' points et une clé la première fois'+(b?' · Meilleur : '+Math.round(b*100)+' %':'')+'</span></div><button class="btn sm'+(b>=PASS?' ghost':'')+'" data-a="quiz" data-i="'+id+'">'+(b>=PASS?'Rejouer':'Go')+'</button></div>'}).join('')}
+  (()=>{const mis=missing(p),nL=new Set(mis.map(x=>x.split(':')[0])).size;
+  return '<div class="skills"><b style="font-weight:700">Je sais…</b> <span style="font-size:14px;color:var(--soft)">(coché automatiquement quand tous les exercices de la notion sont réussis)</span>'+P[p].skills.map(([g,list],gi)=>'<h3>'+esc(g)+'</h3>'+list.map((t,si)=>{const ok=skDone(p,gi,si),ls=skLv(p,gi,si),a=ls.reduce((n,l)=>n+okOf(l).length,0),b=ls.reduce((n,l)=>n+l.quiz.length,0);return '<div class="sk'+(ok?' on':'')+'"><i>'+(ok?'✓':'')+'</i><span>'+esc(t)+(ok?'':'<small>'+a+'/'+b+' exercices réussis · '+ls.map(l=>esc(l.t)).join(', ')+'</small>')+'</span></div>'}).join('')).join('')+'</div>'+
+  (mis.length?'<div class="consol"><b>Avant le bilan : '+mis.length+' exercice'+(mis.length>1?'s':'')+' à réussir</b>Toutes les notions doivent être cochées. On refait seulement les exercices pas encore réussis'+(nL>1?' dans '+nL+' ateliers':'')+', jusqu\'à ce qu\'ils soient tous justes.</div><button class="btn wide gold" data-a="quiz" data-i="c'+p+'">Refaire mes '+mis.length+' exercice'+(mis.length>1?'s':'')+'</button>'+(S.admin?'<button class="btn wide ghost" style="margin-top:8px" data-a="quiz" data-i="'+i+'">Lancer le bilan quand même (mode test)</button>':''):'<button class="btn wide gold" data-a="quiz" data-i="'+i+'">Lancer le bilan</button>')})()+
+  (feat('bx')&&(!missing(p).length||S.admin)?  '<h3 style="font-size:16px;font-weight:700;margin:18px 0 8px">Envie de plus dur ? Choisissez le niveau</h3>'+
+  [2,3].map(k=>{const id='b'+p+'x'+k,b=S.bx[id]||0;return '<div class="row">'+beltSvg(BELTS[k===2?4:6])+'<div><b>Niveau '+k+' · '+BX[k].n+'</b><span>'+BX[k].q+'. '+BX[k].d+'. +'+BX[k].bonus+' points et une clé la première fois'+(b?' · Meilleur : '+Math.round(b*100)+' %':'')+'</span></div><button class="btn sm'+(b>=PASS?' ghost':'')+'" data-a="quiz" data-i="'+id+'">'+(b>=PASS?'Rejouer':'Go')+'</button></div>'}).join(''):'')}
  else{h+='<div class="row">'+I.book+'<div><b>Cours'+(o.cours?' ✓':'')+'</b><span>'+l.lesson.length+' fiches · +5 points par bonne réponse, +15 à la fin</span></div><button class="btn sm'+(o.cours?' ghost':'')+'" data-a="lesson" data-i="'+i+'">'+(o.cours?'Revoir':'Commencer')+'</button></div>'+
   '<div class="row">'+I.pencil+'<div><b>Atelier</b><span>'+l.quiz.length+' exercices · 80 % pour réussir'+(o.best?' · Meilleur : '+Math.round(o.best*100)+' %':'')+'</span></div><button class="btn sm ok" data-a="quiz" data-i="'+i+'"'+(o.cours||S.admin?'':' disabled')+'>'+(o.best?'Refaire':'Go')+'</button></div>'+
   (o.cours||S.admin?'':'<p style="margin:0;font-size:15px">Faites d\'abord le cours : l\'atelier se débloque juste après.</p>')}
@@ -1573,17 +1628,17 @@ function sheet(i){
 const closeSheet=()=>{$('#layer').innerHTML=''};
 
 /* ---------- cours ---------- */
-function lesson(i){closeSheet();R={mode:'lesson',i,step:0,lg:0,first:!lv(L[i].id).cours};drawLesson()}
+function lesson(i){closeSheet();R={mode:'lesson',i,step:0,lg:0,first:!lv(L[i].id).cours,tried:{}};drawLesson()}
 function drawLesson(){
  try{speechSynthesis.cancel()}catch(e){}
  const l=L[R.i],c=l.lesson[R.step],n=l.lesson.length,k=c.k;R.pick=null;R.checked=false;R.cur=k;
  $('#app').innerHTML='<div class="play">'+bar(R.step/n,'')+
  '<article class="card"><div class="head"><span class="tag" style="--c:'+l.d+'">'+(c.tip?'Pour aider votre enfant':'Fiche '+(R.step+1)+'/'+n+' · '+esc(l.t))+'</span>'+(canSpeak?'<button class="listen" data-a="listen">'+sp()+'Écouter</button>':'')+'</div><h2>'+c.h+'</h2>'+
- (c.tip?'<div class="tip">'+mascot('wow')+'<div class="body">'+c.b+'</div></div>':'<div class="body">'+c.b+'</div>')+
- (k?'<div style="margin-top:22px;border-top:2px dashed var(--line);padding-top:18px"><span class="tag" style="--c:#e0661c">Vérifions</span>'+qhtml(k)+'<div id="kf"></div></div>':'')+
+ (c.tip?'<div class="tip">'+mascot('wow')+'<div class="body">'+c.b+'</div></div>'+(R.step===n-1?ppHtml(l):''):'<div class="body">'+c.b+'</div>')+
+ (k?'<div id="kq" style="margin-top:22px;border-top:2px dashed var(--line);padding-top:18px">'+(R.tried[R.step]?'<span class="again">'+I.redo+'Nouvel essai : relisez la fiche si besoin</span><br>':'')+'<span class="tag" style="--c:#e0661c">Vérifions</span>'+qhtml(k)+'<div id="kf"></div></div>':'')+
  '</article></div>';
  foot(k?'Vérifier':(R.step===n-1?'Terminer le cours':'Continuer'),!k);
- window.scrollTo(0,0);
+ if(R.tried[R.step])$('#kq').scrollIntoView({block:'start'});else window.scrollTo(0,0);
 }
 
 /* ---------- atelier / bilan / révision ---------- */
@@ -1594,13 +1649,16 @@ function quiz(i){
  else if(i==='daily'){rnd=seeded(+day().replace(/-/g,''));qs=genSet(Math.max(3,Math.min(6,beltIdx(S.xp)+2)),5);rnd=Math.random;title='Défi du jour';col='#e0661c'}
  else if(/^d\d$/.test(String(i))){const k=+String(i).slice(1);qs=genSet(k,8);title='Dojo · ceinture '+BELTS[k].n.toLowerCase();col='#3846b0'}
  else if(i==='review'){qs=shuffle(S.wrong.filter(getQ)).slice(0,10);title='Révision';col='#e0661c'}
+ else if(isCons(i)){const p=+String(i)[1];qs=shuffle(missing(p));title='Avant le bilan · '+P[p].k;col='#e0661c'}
  else{const l=L[+i];qs=l.quiz.map((q,j)=>qid(l,j));title='Atelier · '+l.t;col=l.d}
- R={mode:'quiz',i,qs,at:0,good:0,combo:0,best:0,gain:0,miss:[],title,col,ppq:i==='review'||/^d\d$/.test(String(i))?5:10};drawQ();
+ const leit=isBoss(i)||isBx(i);
+ if(leit){S.lbox=S.lbox||{};const old=(S.lbox[i]||[]).slice(0,5);if(old.length)qs=old.map(q=>({...q,back:1})).concat(qs).slice(0,Math.max(qs.length,old.length))}
+ R={mode:'quiz',i,qs,n0:qs.length,at:0,good:0,combo:0,best:0,gain:0,miss:[],title,col,leit,cons:isCons(i),ppq:i==='review'||isCons(i)||/^d\d$/.test(String(i))?5:10};drawQ();
 }
 function drawQ(){
- const q=typeof R.qs[R.at]==='string'?getQ(R.qs[R.at]):R.qs[R.at];R.cur=q;R.pick=null;R.checked=false;
+ const e=R.qs[R.at],rp=e&&e.rep!=null,q=rp?e.q:typeof e==='string'?getQ(e):e;R.cur=q;R.isRep=rp;R.pick=null;R.checked=false;
  $('#app').innerHTML='<div class="play">'+bar(R.at/R.qs.length,R.combo>=3?I.spark+'×'+R.combo:'')+
- '<article class="card"><span class="tag" style="--c:'+R.col+'">'+esc(R.title)+' · '+(R.at+1)+'/'+R.qs.length+'</span>'+qhtml(q)+'</article></div>';
+ '<article class="card">'+(rp?'<span class="again">'+I.redo+(e.rep?'Encore une fois, pour bien l\'ancrer':'On revoit cette question')+'</span><br>':q.back?'<span class="again">'+I.redo+'Ratée la dernière fois : on la revoit</span><br>':'')+'<span class="tag" style="--c:'+R.col+'">'+esc(R.title)+' · '+(R.at+1)+'/'+R.qs.length+'</span>'+qhtml(q)+'</article></div>';
  foot('Vérifier',false);
  const inp=$('#ans');if(inp&&matchMedia('(pointer:fine)').matches&&q.y!=='dict')inp.focus();
  window.scrollTo(0,0);
@@ -1657,10 +1715,12 @@ function go0(){
  if(!R)return;const g=$('#go');
  if(R.mode==='lesson'){
   const l=L[R.i],c=l.lesson[R.step];
-  if(c.k&&!R.checked){const ok=verdict(c.k);R.checked=true;mark(c.k,ok);
-   if(ok&&R.first){R.lg+=5;setTimeout(()=>{sfx('xp');addXp(5,$('#go'))},250)}
-   $('#kf').innerHTML='<div class="check '+(ok?'right':'wrong')+'">'+(ok?'Bien vu !':'Pas tout à fait. Réponse : '+fq(answerText(c.k)))+'<p>'+fq(c.k.x)+'</p></div>';
-   foot(R.step===l.lesson.length-1?'Terminer le cours':'Continuer',true,ok?'right':'wrong',ok?pick(['Bravo !','Bien vu !','Exact !']):'On retient ça',null);
+  if(c.k&&R.redo){R.redo=false;sfx('page');drawLesson();return}
+  if(c.k&&!R.checked){const ok=verdict(c.k),n1=R.tried[R.step]||0;R.checked=true;mark(c.k,ok);
+   if(ok&&R.first&&!n1){R.lg+=5;setTimeout(()=>{sfx('xp');addXp(5,$('#go'))},250)}
+   if(!ok){R.tried[R.step]=n1+1;R.redo=true}
+   $('#kf').innerHTML='<div class="check '+(ok?'right':'wrong')+'">'+(ok?(n1?'Voilà, c\'est acquis !':'Bien vu !'):n1?'Pas tout à fait. Réponse : '+fq(answerText(c.k)):'Pas tout à fait. Lisez l\'explication, puis refaites la question.')+'<p>'+fq(c.k.x)+'</p></div>';
+   foot(ok?(R.step===l.lesson.length-1?'Terminer le cours':'Continuer'):'Refaire la question',true,ok?'right':'wrong',ok?pick(['Bravo !','Bien vu !','Exact !']):'On la refait',null);
    $('#kf').scrollIntoView({block:'nearest',behavior:calm()?'auto':'smooth'});return}
   if(R.step<l.lesson.length-1){R.step++;sfx('page');drawLesson();return}
   const o=lv(l.id),first=!o.cours;o.cours=true;save();
@@ -1669,18 +1729,26 @@ function go0(){
  const q=R.cur;
  if(!R.checked){
   const ok=verdict(q);R.checked=true;mark(q,ok);
-  if(ok){R.good++;R.combo++;R.best=Math.max(R.best,R.combo);const n=(R.ppq||10)+(R.combo>=3?5:0);S.maxCombo=Math.max(S.maxCombo||0,R.combo);if(R.i==='review')S.fixed=(S.fixed||0)+1;R.gain+=n;const cbo=R.combo;setTimeout(()=>{sfx(cbo>=3?'combo':'xp');addXp(n,$('#go'))},250);S.wrong=S.wrong.filter(x=>x!==q.id)}
+  if(ok&&q.id)markOk(q.id);
+  // à revoir plus loin : bilan (méthode Leitner : juste 2 fois de suite) et consolidation (jusqu'à juste)
+  const e=R.qs[R.at],ins=(o,d)=>R.qs.splice(Math.min(R.qs.length,R.at+d),0,o);
+  if(R.isRep){if(ok){if(R.leit&&e.rep===0)ins({q,rep:1,n:e.n},5)}else if(e.n<4)ins({q,rep:0,n:e.n+1},3)}
+  else if(!ok&&(R.leit||R.cons))ins({q,rep:R.cons?1:0,n:1},R.cons?2:3);
+  if(R.isRep){if(ok){const n=5;R.gain+=n;setTimeout(()=>{sfx('xp');addXp(n,$('#go'))},250)}else sfx('bad')}
+  else if(ok){R.good++;R.combo++;R.best=Math.max(R.best,R.combo);const n=(R.ppq||10)+(R.combo>=3?5:0);S.maxCombo=Math.max(S.maxCombo||0,R.combo);if(R.i==='review')S.fixed=(S.fixed||0)+1;R.gain+=n;const cbo=R.combo;setTimeout(()=>{sfx(cbo>=3?'combo':'xp');addXp(n,$('#go'))},250);S.wrong=S.wrong.filter(x=>x!==q.id)}
   else{R.combo=0;R.miss.push(q);if(q.id&&!S.wrong.includes(q.id))S.wrong.push(q.id)}
+  if(R.isRep&&ok&&q.id)S.wrong=S.wrong.filter(x=>x!==q.id);
   save();
   $('.pbar i').style.width=((R.at+1)/R.qs.length*100)+'%';
   const cb=$('.combo');if(cb){cb.innerHTML=R.combo>=3?I.spark+'×'+R.combo:'';cb.classList.remove('pop');void cb.offsetWidth;cb.classList.add('pop')}
-  foot('Continuer',true,ok?'right':'wrong',ok?(R.combo>=3?'Série de '+R.combo+' !':pick(['Bravo !','Excellent !','Parfait !','Bien joué !','Exact !'])):'Pas tout à fait…',(ok?'':'Bonne réponse : <b>'+fq(answerText(q))+'</b><br>')+fq(q.x));
+  if(R.isRep){foot('Continuer',true,ok?'right':'wrong',ok?(R.qs.slice(R.at+1).some(x=>x&&x.q===q)?'Bien ! On la reverra une dernière fois':'Acquise !'):'Pas encore…',(ok?'':'Bonne réponse : <b>'+fq(answerText(q))+'</b><br>')+fq(q.x)+(ok?'':'<br><i>Elle reviendra dans quelques questions.</i>'));return}
+  foot('Continuer',true,ok?'right':'wrong',ok?(R.combo>=3?'Série de '+R.combo+' !':pick(['Bravo !','Excellent !','Parfait !','Bien joué !','Exact !'])):'Pas tout à fait…',(ok?'':'Bonne réponse : <b>'+fq(answerText(q))+'</b><br>')+fq(q.x)+(!ok&&(R.leit||R.cons)?'<br><i>Elle reviendra dans quelques questions.</i>':''));
   return}
  if(R.at<R.qs.length-1){R.at++;drawQ();return}
  finish();
 }
 function finish(){
- const i=R.i,sc=R.good/R.qs.length,boss=isBoss(i),lvl=/^\d+$/.test(String(i)),dojo=/^d\d$/.test(String(i)),daily=i==='daily';
+ const i=R.i,sc=R.good/(R.n0||R.qs.length),boss=isBoss(i),lvl=/^\d+$/.test(String(i)),dojo=/^d\d$/.test(String(i)),daily=i==='daily';
  const id=boss?P[bossP(i)].boss.id:lvl?L[+i].id:null,pass=sc>=PASS;
  let before=id?lv(id).best:dojo?(S.dojo[i]||0):0,bonus=0,keys=0,first=false;
  if(id){const o=lv(id);if(pass&&o.failed&&before<PASS)S.perse=true;if(!pass)o.failed=true;if(sc>o.best)o.best=sc;
@@ -1688,11 +1756,12 @@ function finish(){
   if(sc===1&&before<1){bonus+=10;keys++}}
  if(dojo){S.dojo[i]=Math.max(before,sc);if(pass&&before<PASS){first=true;bonus+=40;keys++}}
  if(isBx(i)){const b0=S.bx[i]||0;before=b0;S.bx[i]=Math.max(b0,sc);if(pass&&b0<PASS){first=true;bonus+=BX[+String(i)[3]].bonus;keys++}}
+ if(R.leit){S.lbox=S.lbox||{};S.lbox[i]=R.miss.map(q=>{const{back,...r}=q;return r}).slice(0,5)}
  if(daily&&S.daily!==day()){S.daily=day();S.dailyN=(S.dailyN||0)+1;bonus+=20;first=true;if(sc===1)keys++}
  if(pass&&(id||dojo)&&new Date().getHours()>=22)S.night=true;
  S.keys=(S.keys||0)+keys;save();
  if(bonus)addXp(bonus);R.gain+=bonus;R.keys=keys;
- result({quiz:true,sc,pass,id,first,kind:boss?'boss':lvl?'level':dojo?'dojo':daily?'daily':isBx(i)?'bossx':'review'});
+ result({quiz:true,sc,pass,id,first,kind:boss?'boss':lvl?'level':dojo?'dojo':daily?'daily':isBx(i)?'bossx':isCons(i)?'cons':'review'});
 }
 
 /* ---------- écrans de fin ---------- */
@@ -1700,18 +1769,19 @@ function result(o){
  $('#foot')?.remove();
  let h='<div class="play res">';
  if(o.lesson){
-  h+='<div class="hero">'+mascot('wow')+'</div><h1>Cours terminé !</h1><p>'+(o.first?'+'+(15+(R.lg||0))+' points gagnés ('+(R.lg||0)+' pour les bonnes réponses, 15 pour le cours terminé). ':'')+'Maintenant, place à l\'atelier : il faut 80 % de bonnes réponses pour débloquer la suite.</p>'+
+  h+='<div class="hero">'+mascot('wow')+'</div><h1>Cours terminé !</h1><p>'+(o.first?'+'+(15+(R.lg||0))+' points gagnés ('+(R.lg||0)+' pour les bonnes réponses, 15 pour le cours terminé). ':'')+'Maintenant, place à l\'atelier : il faut 80 % de bonnes réponses pour débloquer la suite.</p>'+(PP[L[R.i].id]?'<div class="week"><b>À essayer avec votre enfant cette semaine</b>'+PP[L[R.i].id].d[0]+'</div>':'')+
   '<div class="acts"><button class="btn ok wide" data-a="quiz" data-i="'+R.i+'">Commencer l\'atelier</button><button class="btn ghost wide" data-a="home">Retour au parcours</button></div>';
   sfx('win');confetti(50);
  }else{
-  const st=stars(o.sc),review=o.kind==='review',daily=o.kind==='daily',dojo=o.kind==='dojo',bx=o.kind==='bossx',ok=o.pass||review||daily;
+  const cons=o.kind==='cons',cp=cons?+String(R.i)[1]:0,left=cons?missing(cp).length:0;
+  const st=stars(o.sc),review=o.kind==='review'||cons,daily=o.kind==='daily',dojo=o.kind==='dojo',bx=o.kind==='bossx',ok=o.pass||review||daily;
   h+='<div class="hero">'+mascot(ok?'wow':'sad')+'</div>'+
-  '<h1>'+(review?'Révision terminée !':daily?(o.pass?'Défi du jour réussi !':'Défi du jour terminé'):o.pass?(o.kind==='boss'?P[bossP(R.i)].k+' validée !':bx?'Bilan '+BX[+String(R.i)[3]].n.toLowerCase()+' réussi !':dojo?'Défi réussi, oss !':'Atelier réussi !'):'Presque !')+'</h1>'+
+  '<h1>'+(cons?(left?'Encore un effort':'Toutes les notions sont cochées !'):review?'Révision terminée !':daily?(o.pass?'Défi du jour réussi !':'Défi du jour terminé'):o.pass?(o.kind==='boss'?P[bossP(R.i)].k+' validée !':bx?'Bilan '+BX[+String(R.i)[3]].n.toLowerCase()+' réussi !':dojo?'Défi réussi, oss !':'Atelier réussi !'):'Presque !')+'</h1>'+
   (!review&&!daily?'<div class="rstars">'+[1,2,3].map(k=>I.star(st>=k).replace('<svg','<svg style="animation-delay:'+(.3+k*.35)+'s"')).join('')+'</div>':'')+
-  '<p>'+(review?'Les questions réussies sortent de votre liste de révision.':daily?(o.first?'+20 points de bonus. ':'Déjà relevé aujourd\'hui : pas de bonus cette fois. ')+'Un nouveau défi vous attend demain.':bx?(o.pass?(o.first?'+'+BX[+String(R.i)[3]].bonus+' points de bonus. Chapeau, c\'était du solide !':'Toujours au niveau, bravo !'):'Il faut 80 %. Les exercices générés changent à chaque essai : retentez !'):dojo?(o.pass?(o.first?'+40 points de bonus. Le dojo vous salue !':'Toujours aussi solide !'):'Il faut 80 %. Les exercices changent à chaque essai : retentez !'):o.pass?(o.first?(isBoss(R.i)?(P[bossP(R.i)+1]?'Bravo, la '+P[bossP(R.i)].k.toLowerCase()+' est validée. La suite est ouverte : '+P[bossP(R.i)+1].k.toLowerCase()+', « '+P[bossP(R.i)+1].t.toLowerCase()+' ».':'Bravo, vous avez validé tout le parcours disponible. D\'autres périodes arriveront bientôt.'):'Le niveau suivant est débloqué. On continue !'):'Encore mieux maîtrisé !'):'Il faut 80 % pour passer. Relisez le cours si besoin, puis retentez : les questions ratées sont expliquées ci-dessous.')+'</p>'+
-  (R.keys?'<p class="gotkey">'+I.key+'+'+R.keys+' clé'+(R.keys>1?'s':'')+' pour le coffre aux curiosités</p>':'')+'<div class="tiles"><div class="tile" style="--c:#ffb703"><small>Points gagnés</small><b id="rxp">0</b></div><div class="tile" style="--c:'+(ok?'#2bb673':'#ef4f4f')+'"><small>Score</small><b><span id="rsc">0</span> %</b></div><div class="tile" style="--c:#ff8a3d"><small>Meilleure série</small><b>'+R.best+'</b></div></div>'+
-  (R.miss.length?'<div class="miss"><h3>À retravailler</h3>'+R.miss.map(q=>'<div>'+fq(q.q)+'<br><b>'+fq(answerText(q))+'</b> · '+fq(q.x)+'</div>').join('')+'</div>':'')+
-  '<div class="acts">'+(ok?'<button class="btn ok wide" data-a="home">Continuer</button>':'<button class="btn ok wide" data-a="quiz" data-i="'+R.i+'">Réessayer</button>'+(o.kind==='level'?'<button class="btn ghost wide" data-a="lesson" data-i="'+R.i+'">Revoir le cours</button>':'')+'<button class="btn ghost wide" data-a="home">Retour au parcours</button>')+'</div>';
+  '<p>'+(cons?(left?'Il reste '+left+' exercice'+(left>1?'s':'')+' à réussir avant le bilan.':'Chaque exercice de la période est réussi : le bilan vous attend.'):review?'Les questions réussies sortent de votre liste de révision.':daily?(o.first?'+20 points de bonus. ':'Déjà relevé aujourd\'hui : pas de bonus cette fois. ')+'Un nouveau défi vous attend demain.':bx?(o.pass?(o.first?'+'+BX[+String(R.i)[3]].bonus+' points de bonus. Chapeau, c\'était du solide !':'Toujours au niveau, bravo !'):'Il faut 80 %. Les exercices générés changent à chaque essai : retentez !'):dojo?(o.pass?(o.first?'+40 points de bonus. Le dojo vous salue !':'Toujours aussi solide !'):'Il faut 80 %. Les exercices changent à chaque essai : retentez !'):o.pass?(o.first?(isBoss(R.i)?(P[bossP(R.i)+1]?'Bravo, la '+P[bossP(R.i)].k.toLowerCase()+' est validée. La suite est ouverte : '+P[bossP(R.i)+1].k.toLowerCase()+', « '+P[bossP(R.i)+1].t.toLowerCase()+' ».':'Bravo, vous avez validé tout le parcours disponible. D\'autres périodes arriveront bientôt.'):'Le niveau suivant est débloqué. On continue !'):'Encore mieux maîtrisé !'):'Il faut 80 % pour passer. Relisez le cours si besoin, puis retentez : les questions ratées sont expliquées ci-dessous.')+'</p>'+
+  (R.keys&&feat('chest')?'<p class="gotkey">'+I.key+'+'+R.keys+' clé'+(R.keys>1?'s':'')+' pour le coffre aux curiosités</p>':'')+'<div class="tiles"><div class="tile" style="--c:#ffb703"><small>Points gagnés</small><b id="rxp">0</b></div><div class="tile" style="--c:'+(ok?'#2bb673':'#ef4f4f')+'"><small>Score</small><b><span id="rsc">0</span> %</b></div><div class="tile" style="--c:#ff8a3d"><small>Meilleure série</small><b>'+R.best+'</b></div></div>'+
+  (R.miss.length&&!cons?'<div class="miss"><h3>'+(R.leit?'Ratées du premier coup (elles reviendront au prochain essai)':'À retravailler')+'</h3>'+R.miss.map(q=>'<div>'+fq(q.q)+'<br><b>'+fq(answerText(q))+'</b> · '+fq(q.x)+'</div>').join('')+'</div>':'')+
+  '<div class="acts">'+(cons?(left?'<button class="btn ok wide" data-a="quiz" data-i="'+R.i+'">Refaire les '+left+' restants</button>':'<button class="btn gold wide" data-a="open" data-i="b'+cp+'">Ouvrir le bilan</button>')+'<button class="btn ghost wide" data-a="home">Retour au parcours</button>':ok?'<button class="btn ok wide" data-a="home">Continuer</button>':'<button class="btn ok wide" data-a="quiz" data-i="'+R.i+'">Réessayer</button>'+(o.kind==='level'?'<button class="btn ghost wide" data-a="lesson" data-i="'+R.i+'">Revoir le cours</button>':'')+'<button class="btn ghost wide" data-a="home">Retour au parcours</button>')+'</div>';
   if(ok){sfx('win');if(!review&&!daily)[1,2,3].forEach(k=>{if(st>=k)setTimeout(()=>sfx('star',k),(300+k*350))});confetti(o.first?140:60)}else sfx('fail');
   const gn=R.gain;setTimeout(()=>{countUp($('#rxp'),0,gn,900);countUp($('#rsc'),0,Math.round(o.sc*100),900)},300);
  }
@@ -1722,7 +1792,6 @@ function result(o){
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
  if(a==='close'){if(e.target===t||t.tagName==='BUTTON'){sfx('tap');closeSheet()}return}
- if(a==='skill'){S.skills[t.dataset.k]=t.checked;save();if(t.checked)sfx('sel');return}
  if(a==='home'){stopT();sfx('tap');try{speechSynthesis.cancel()}catch(e){}closeSheet();home()}
  else if(a==='open'){sfx(t.classList.contains('lock')?'bad':'tap');if(t.classList.contains('lock')){t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}sheet(t.dataset.i)}
  else if(a==='lesson'){sfx('page');lesson(+t.dataset.i)}
@@ -1741,7 +1810,7 @@ document.addEventListener('click',e=>{
  else if(a==='chest'){sfx('tap');chestSheet()}
  else if(a==='openchest')openChest();
  else if(a==='badges'){sfx('tap');badgesSheet()}
- else if(a==='daily'){if(S.daily===day()&&!S.admin)toast(I.gDaily+'<div><small>Défi du jour</small><b>Déjà relevé : revenez demain !</b></div>');else{sfx('page');quiz('daily')}}
+ else if(a==='daily'){if(!feat('daily'))lockedTip('Le défi du jour ouvre à la ceinture jaune ('+BELTS[1].p+' points).');else if(S.daily===day()&&!S.admin)toast(I.gDaily+'<div><small>Défi du jour</small><b>Déjà relevé : revenez demain !</b></div>');else{sfx('page');quiz('daily')}}
  else if(a==='mute'){S.sound=S.sound===false;save();drawTop();if(S.sound)sfx('sel')}
  else if(a==='listen'){const b=$('.card .body');if(b)say(b.innerText.replace(/\s+/g,' '),t)}
  else if(a==='say'){if(!say(t.dataset.t,t)){$('#wtxt')&&($('#wtxt').textContent=t.dataset.t)}}

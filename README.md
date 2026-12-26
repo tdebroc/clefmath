@@ -23,6 +23,14 @@ Ouvrir le site, puis :
 
 L'appli s'ouvre alors en plein écran, fonctionne hors ligne et se met à jour toute seule dès qu'il y a du réseau.
 
+## Apprendre pour de bon
+
+- **Cours** : une question ratée se refait ; on ne passe à la fiche suivante qu'après une bonne réponse.
+- **Notions du bilan** : cochées automatiquement quand tous les exercices de l'atelier correspondant sont réussis. Avant le bilan, on refait seulement les exercices pas encore réussis, jusqu'à ce qu'ils soient justes.
+- **Bilan en répétition espacée** (façon méthode Leitner) : une question ratée revient quelques questions plus loin, puis encore plus loin, et doit être réussie deux fois de suite. Elle revient aussi en tête du bilan suivant.
+- **Parents** : chaque cours se termine par les phrases qui aident l'enfant et les pièges à surveiller ; le premier cours explique le rôle du parent.
+- **Accueil épuré** : les jeux apparaissent avec les ceintures (défi du jour et dojo à la jaune, coffre et trophées à l'orange, bilans corsés à la verte, Chrono à la noire).
+
 ## Ceintures et jeux
 
 - **Ceintures comme au judo** : blanche, jaune, orange, verte, bleue, marron, noire, puis des dans. Chaque ceinture a son nom (« Apprenti compteur », « Dompteur de fractions »…), et l'accueil montre le pourcentage et les points restants avant la suivante.
