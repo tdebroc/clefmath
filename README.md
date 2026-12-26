@@ -23,6 +23,15 @@ Ouvrir le site, puis :
 
 L'appli s'ouvre alors en plein écran, fonctionne hors ligne et se met à jour toute seule dès qu'il y a du réseau.
 
+## Le programme
+
+Deux années, chacune avec deux parcours de 4 périodes (cours en fiches, ateliers, bilan) :
+
+- **1re année** — Numération : structure des nombres, ordre et repérage, les quatre opérations, multiples et problèmes. Géométrie et mesures : bases de la géométrie, angles et symétrie, quadrilatères et cercle, longueurs, masses et durées.
+- **2e année** — Numération : relatifs et nombres premiers, fractions, proportionnalité et pourcentages, grandeurs et puissances. Géométrie : angles et droites, triangles, aires et repérage, solides et volumes.
+
+La 2e année s'ouvre quand tous les bilans de la 1re année sont validés. Points et ceintures se gagnent par année.
+
 ## Apprendre pour de bon
 
 - **Cours** : une question ratée se refait ; on ne passe à la fiche suivante qu'après une bonne réponse.
