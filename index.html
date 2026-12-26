@@ -9,11 +9,11 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ClefMath">
+<meta name="apple-mobile-web-app-title" content="CléMath">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>ClefMath · Numération 1ère année</title>
-<meta name="description" content="ClefMath : un parcours ludique pour revoir la numération de l'école primaire et aider son enfant en maths. Cours en fiches, ateliers à réussir à 80 %, points et séries de jours.">
-<meta name="claude:search" content="ClefMath, parcours pour parents qui veulent aider leur enfant en maths. Numération de 1ère année en deux périodes : structure des nombres (histoire du nombre, entiers, fractions, fractions décimales, écriture décimale) puis ordre et repérage (comparer, droite graduée, ordonner, encadrer, intercaler, arrondir, comparer et placer des fractions). Chaque niveau : un cours en fiches puis un atelier à réussir à 80 % pour débloquer la suite, avec points, étoiles, sons et animations.">
+<title>CléMath · Numération 1ère année</title>
+<meta name="description" content="CléMath : un parcours ludique pour revoir la numération de l'école primaire et aider son enfant en maths. Cours en fiches, ateliers à réussir à 80 %, points et séries de jours.">
+<meta name="claude:search" content="CléMath, parcours pour parents qui veulent aider leur enfant en maths. Numération de 1ère année en deux périodes : structure des nombres (histoire du nombre, entiers, fractions, fractions décimales, écriture décimale) puis ordre et repérage (comparer, droite graduée, ordonner, encadrer, intercaler, arrondir, comparer et placer des fractions). Chaque niveau : un cours en fiches puis un atelier à réussir à 80 % pour débloquer la suite, avec points, étoiles, sons et animations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1517,22 +1517,22 @@ const numOk=(v,n)=>{const t=norm(v).replace(/−/g,'-');if(!t)return false;const
 /* ---------- installer l'appli ---------- */
 let instPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instPrompt=e;const c=$('.instcard');if(!c&&$('.beltcard'))home()});
-window.addEventListener('appinstalled',()=>{instPrompt=null;S.installed=true;save();$('.instcard')?.remove();toast(I.phone+'<div><small>C\'est fait</small><b>ClefMath est sur votre écran d\'accueil !</b></div>');sfx('win')});
+window.addEventListener('appinstalled',()=>{instPrompt=null;S.installed=true;save();$('.instcard')?.remove();toast(I.phone+'<div><small>C\'est fait</small><b>CléMath est sur votre écran d\'accueil !</b></div>');sfx('win')});
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),isAndroid=/Android/.test(UA),isMobile=isIOS||isAndroid;
 function installHtml(){
  if(isStandalone()||S.installed||S.installHide)return'';
- return '<div class="instcard">'+I.phone+'<div class="in"><b>'+(isMobile?'Installer ClefMath sur ce téléphone':'Installer ClefMath')+'</b><span>Une icône sur l\'écran d\'accueil, en plein écran et même sans réseau. Gratuit, sans compte.</span></div><button class="btn sm" data-a="install">Installer</button><button class="xs" data-a="installhide" aria-label="Masquer">'+I.close+'</button></div>';
+ return '<div class="instcard">'+I.phone+'<div class="in"><b>'+(isMobile?'Installer CléMath sur ce téléphone':'Installer CléMath')+'</b><span>Une icône sur l\'écran d\'accueil, en plein écran et même sans réseau. Gratuit, sans compte.</span></div><button class="btn sm" data-a="install">Installer</button><button class="xs" data-a="installhide" aria-label="Masquer">'+I.close+'</button></div>';
 }
 function installFlow(){
  if(instPrompt){const p=instPrompt;instPrompt=null;p.prompt();p.userChoice?.then(c=>{if(c.outcome==='accepted'){S.installed=true;save();$('.instcard')?.remove()}});return}
- let h='<span class="tag">Installer l\'appli</span><h2>ClefMath sur votre écran d\'accueil</h2>';
+ let h='<span class="tag">Installer l\'appli</span><h2>CléMath sur votre écran d\'accueil</h2>';
  if(isIOS){const safari=!/CriOS|FxiOS|EdgiOS/.test(UA);
   h+='<p>Trois gestes, moins de dix secondes'+(safari?'':' (ça marche aussi depuis Chrome sur iPhone)')+' :</p><ol class="steps"><li><span class="ico">'+I.share+'</span><span>Touchez le bouton <b>Partager</b> '+(safari?'en bas de l\'écran':'dans la barre d\'adresse')+'.</span></li><li><span class="ico">'+I.addhome+'</span><span>Faites défiler et choisissez <b>Sur l\'écran d\'accueil</b>.</span></li><li><span class="ico" style="color:var(--okD);font-weight:700;font-size:13px">OK</span><span>Touchez <b>Ajouter</b> en haut à droite. L\'icône clé apparaît sur votre écran.</span></li></ol>'+(safari?'<p style="text-align:center;margin:0;font-size:14px;color:var(--soft)">Le bouton Partager est juste en dessous</p><div class="pointdown">'+I.down+'</div>':'');
  }else if(isAndroid){
   h+='<p>Dans votre navigateur :</p><ol class="steps"><li><span class="ico">'+I.dots+'</span><span>Touchez le <b>menu ⋮</b> en haut à droite.</span></li><li><span class="ico">'+I.addhome+'</span><span>Choisissez <b>Installer l\'application</b> (ou <b>Ajouter à l\'écran d\'accueil</b>).</span></li><li><span class="ico" style="color:var(--okD);font-weight:700;font-size:13px">OK</span><span>Confirmez : l\'icône clé apparaît avec vos applis.</span></li></ol>';
  }else{
-  h+='<p>ClefMath est surtout pensée pour le téléphone : ouvrez <b>tdebroc.github.io/clefmath</b> sur votre mobile, puis touchez « Installer ».</p><p>Sur ordinateur, dans Chrome ou Edge, cliquez sur l\'icône d\'installation à droite de la barre d\'adresse.</p>';
+  h+='<p>CléMath est surtout pensée pour le téléphone : ouvrez <b>tdebroc.github.io/clefmath</b> sur votre mobile, puis touchez « Installer ».</p><p>Sur ordinateur, dans Chrome ou Edge, cliquez sur l\'icône d\'installation à droite de la barre d\'adresse.</p>';
  }
  $('#layer').innerHTML=sheetWrap('Installer l\'appli',h+'<button class="btn wide" data-a="close">J\'ai compris</button>');sfx('page');
 }
@@ -1541,22 +1541,22 @@ function installPopup(){
  if(!isMobile||isStandalone()||S.installed||$('#layer').innerHTML||(R&&R.mode&&R.mode!=='done'))return;
  if(S.instSnooze&&Date.now()<S.instSnooze)return;
  S.instSnooze=Date.now()+3*864e5;save();
- $('#layer').innerHTML=sheetWrap('Installer ClefMath','<div class="instpop">'+I.phone+'<h2>Gardez ClefMath dans votre poche</h2><p>Installez l\'appli sur votre téléphone : c\'est gratuit et ça prend dix secondes.</p><ul><li><i>✓</i>Une icône sur l\'écran d\'accueil, comme une vraie appli</li><li><i>✓</i>En plein écran, et même sans réseau</li><li><i>✓</i>Votre progression reste sur votre téléphone, sans compte</li></ul><div class="acts"><button class="btn wide" data-a="install">Installer l\'appli</button><button class="btn wide ghost" data-a="close">Plus tard</button></div></div>');
+ $('#layer').innerHTML=sheetWrap('Installer CléMath','<div class="instpop">'+I.phone+'<h2>Gardez CléMath dans votre poche</h2><p>Installez l\'appli sur votre téléphone : c\'est gratuit et ça prend dix secondes.</p><ul><li><i>✓</i>Une icône sur l\'écran d\'accueil, comme une vraie appli</li><li><i>✓</i>En plein écran, et même sans réseau</li><li><i>✓</i>Votre progression reste sur votre téléphone, sans compte</li></ul><div class="acts"><button class="btn wide" data-a="install">Installer l\'appli</button><button class="btn wide ghost" data-a="close">Plus tard</button></div></div>');
  sfx('page');
 }
 function legalSheet(){
  $('#layer').innerHTML=sheetWrap('Mentions légales','<span class="tag">Informations</span><h2>Mentions légales</h2><div class="legal">'+
  '<h3>Éditeur</h3><p>GROOPTOWN, société par actions simplifiée (SAS)<br>Siège : 6 villa Poirier, 75015 Paris<br>SIREN 538 815 465 · RCS Paris</p><p>Directeur de la publication : Thibault de Broca, président</p>'+
  '<h3>Hébergement</h3><p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis</p>'+
- '<h3>Données personnelles</h3><p>ClefMath ne demande aucun compte et ne collecte aucune donnée personnelle. Votre progression (points, niveaux, réglages) est enregistrée uniquement sur votre appareil, dans le navigateur. Aucun cookie publicitaire ni outil de suivi.</p>'+
- '<h3>Propriété intellectuelle</h3><p>Les contenus pédagogiques, textes, illustrations et le nom ClefMath appartiennent à leurs auteurs et à GROOPTOWN. Toute reproduction sans autorisation est interdite.</p></div><button class="btn wide ghost" data-a="close" style="margin-top:12px">Fermer</button>');
+ '<h3>Données personnelles</h3><p>CléMath ne demande aucun compte et ne collecte aucune donnée personnelle. Votre progression (points, niveaux, réglages) est enregistrée uniquement sur votre appareil, dans le navigateur. Aucun cookie publicitaire ni outil de suivi.</p>'+
+ '<h3>Propriété intellectuelle</h3><p>Les contenus pédagogiques, textes, illustrations et le nom CléMath appartiennent à leurs auteurs et à GROOPTOWN. Toute reproduction sans autorisation est interdite.</p></div><button class="btn wide ghost" data-a="close" style="margin-top:12px">Fermer</button>');
 }
 
 /* ---------- barre du haut ---------- */
 function drawTop(prevXp){
  MB=BELTS[beltIdx(S.xp)];
  const p=Math.min(1,(S.today===day()?S.todayXp:0)/S.goal),C=2*Math.PI*10,d=streakNow();
- $('#top').innerHTML='<button class="brand" data-a="home" aria-label="Accueil ClefMath">'+I.logo+'<span>Clef<em>Math</em></span></button>'+
+ $('#top').innerHTML='<button class="brand" data-a="home" aria-label="Accueil CléMath">'+I.logo+'<span>Clé<em>Math</em></span></button>'+
  '<div class="chip days" title="Jours d\'affilée">'+I.cal+d+'<small>j</small></div>'+
  '<button class="chip pts" id="xpchip" data-a="belts" title="'+beltName(beltInfo(S.xp))+' : voir les ceintures">'+beltSvg(BELTS[beltIdx(S.xp)])+'<span id="xpn">'+S.xp+'</span><small>pts</small></button>'+
  '<div class="chip goal" title="Objectif du jour : '+S.goal+' points"><svg class="ring" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="#e3e6f0" stroke-width="5"/><circle cx="13" cy="13" r="10" fill="none" stroke="#4a5bd4" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+(C*p).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 13 13)"/></svg>'+Math.round(p*100)+'%</div>'+

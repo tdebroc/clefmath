@@ -1,4 +1,4 @@
-# ClefMath
+# CléMath
 
 Un parcours ludique pour revoir la numération de l'école primaire et **aider son enfant en maths**.
 
